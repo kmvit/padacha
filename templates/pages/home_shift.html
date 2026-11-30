@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block head %}
 {% include "partials/brand_head.html" %}
-<link rel="stylesheet" href="/home-shift.css?v=30">
+<link rel="stylesheet" href="/home-shift.css?v=31">
 <!-- Yandex.Metrika: общий счётчик сайта -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={{ METRIKA }}','ym');ym({{ METRIKA }},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script>
 {% if meta.jsonld %}<script type="application/ld+json">{{ meta.jsonld|safe }}</script>{% endif %}
@@ -256,5 +256,5 @@
   <section class="contact" id="call"><div class="wrap contact-grid"><div><h2>Обсудим подключение<br>вашего заведения</h2><p>Оставьте контакт. Свяжемся в течение рабочего дня, уточним, как вы принимаете заказы и чем пользуетесь для оплаты, и покажем подходящий сценарий.</p>{% include "partials/site_contacts.html" %}</div><div class="contact-form">{% include "partials/lead_form.html" %}</div></div></section>
 </main>
 <footer class="wrap footer"><div class="footer-top"><a class="brand" href="/">падача<span class="brand-symbol" aria-hidden="true">✳</span></a><a href="#demo">Открыть демо</a></div><div class="footer-bottom"><span>© {% now "Y" %} {{ COMPANY.name }} · ИНН {{ COMPANY.inn }}</span><a href="mailto:{{ COMPANY.email }}">{{ COMPANY.email }}</a><a href="/soglasie/">Персональные данные</a></div></footer>
-<script src="/home-shift.js?v=16" defer></script>
+<script src="/home-shift.js?v=17" defer></script>
 {% endblock %}

@@ -74,6 +74,7 @@
 
   function mount(scene) {
     var video = scene.querySelector('video');
+    var wheelDistance = scene.dataset.heroScene === 'hall' ? 830 : 620;
     var deferredLoad = video.preload === 'none';
     var slider = scene.querySelector('input[type="range"]');
     var steps = Array.from(scene.querySelectorAll('[data-hero-step]'));
@@ -153,7 +154,7 @@
       video: video,
       ready: function () { return !slider.disabled; },
       setProgress: setProgress,
-      wheel: function (delta) { return !slider.disabled && setProgress(progress + delta / 620); }
+      wheel: function (delta) { return !slider.disabled && setProgress(progress + delta / wheelDistance); }
     };
   }
 
@@ -178,6 +179,7 @@
     scene.hidden = false;
     if (!players.has(scene)) players.set(scene, mount(scene));
     current = scene;
+    track.dataset.activeScene = mode;
     syncTrack();
     buttons.forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.heroMode === mode));
