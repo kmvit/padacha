@@ -1,0 +1,23 @@
+:root {
+  --bg: #14110d;
+  --bg-deep: #0c0a07;
+  --surface: #1e1a14;
+  --surface-raised: #2a231a;
+  --ink: #f6f0e4;
+  --muted: #c1b4a0;
+  --line: #40372c;
+  --line-strong: #625343;
+  --accent: #ff7a18;
+  --accent-hover: #ff9a52;
+  --paper: #efebe2;
+  --paper-field: #fffcf4;
+  --paper-line: #cfc3b2;
+  --paper-muted: #5e5648;
+  --paper-accent: #a74109;
+  --dark: #17130e;
+  --font-display: 'Unbounded', 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius: 10px;
+  --radius-sm: 6px;
+}

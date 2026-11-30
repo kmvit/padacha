@@ -1,5 +1,6 @@
 """Страницы сайта, список статей, статья, sitemap.xml и 404."""
 import json
+import re
 from pathlib import Path
 
 from django.conf import settings
@@ -61,9 +62,10 @@ def page_view(request, path: str = ""):
             }
             template = designs.get(choice, "pages/home_shift.html")
             preview = settings.DEBUG
+            theme_color = "#14110d" if template == "pages/home_shift.html" else "#151715"
             return render(request, template, {
                 "page": page,
-                "meta": {**meta, "theme_color": "#151715", "noindex": preview,
+                "meta": {**meta, "theme_color": theme_color, "noindex": preview,
                          "jsonld": "" if preview else meta["jsonld"]},
                 "preview": preview,
             })
@@ -174,4 +176,38 @@ def site_file(request, path: str):
     На сервере их отдаёт nginx, сюда такие запросы не доходят."""
     if any(part.startswith(".") for part in Path(path).parts):
         raise Http404
+    if path in ("hero-order/order.mp4", "hero-order/hall.mp4"):
+        return serve_hero_video(request, path)
     return serve(request, path, document_root=settings.SITE_ROOT)
+
+
+def serve_hero_video(request, path: str):
+    """В dev-режиме браузеру нужны byte ranges для перемотки MP4."""
+    range_header = request.headers.get("Range", "")
+    match = re.fullmatch(r"bytes=([0-9]{0,16})-([0-9]{0,16})", range_header)
+    if request.method != "GET" or request.headers.get("If-Range") or not (match and any(match.groups())):
+        response = serve(request, path, document_root=settings.SITE_ROOT)
+        if response.status_code == 200:
+            response["Accept-Ranges"] = "bytes"
+        return response
+
+    full_path = settings.SITE_ROOT / path
+    if not full_path.is_file():
+        raise Http404
+    size = full_path.stat().st_size
+    first, last = match.groups()
+    if first:
+        start = int(first)
+        end = min(int(last), size - 1) if last else size - 1
+    else:
+        start, end = max(0, size - int(last)), size - 1
+    if start > end:
+        return HttpResponse(status=416, headers={"Content-Range": f"bytes */{size}"})
+    with full_path.open("rb") as file:
+        file.seek(start)
+        content = file.read(end - start + 1)
+    return HttpResponse(content, status=206, content_type="video/mp4", headers={
+        "Accept-Ranges": "bytes",
+        "Content-Range": f"bytes {start}-{end}/{size}",
+        "Content-Length": str(len(content)),
+    })

@@ -19,10 +19,7 @@
 <meta property="og:image" content="{{ meta.og_image|default:'https://padacha.ru/promo-poster.jpg' }}">
 {% block og_extra %}{% endblock %}<meta name="twitter:card" content="summary_large_image">
 {% endif %}<title>{{ meta.title }}</title>
-{% block head %}<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/page.css">
+{% block head %}{% include "partials/brand_head.html" %}
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -40,40 +37,28 @@
 {{ meta.jsonld|safe }}
 </script>
 {% endif %}<link rel="stylesheet" href="/nav.css">
-<link rel="stylesheet" href="/theme-shift.css">
+<link rel="stylesheet" href="/page.css?v=brand-1">
 {% endblock %}<link rel="stylesheet" href="/lead.css?v=contacts-3">
 </head>
 <body>
-{% block body %}<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem("padacha-theme");
-      if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
-    } catch (e) {}
-  })();
-</script>
-
-{% site_header meta.path %}
+{% block body %}{% site_header meta.path %}
 
 {% block main %}{% endblock %}
 
 <footer>
-  <div class="wrap foot">
-    <span>© {% now "Y" %} Падача — система управления кафе<br>{{ COMPANY.name }}, ИНН {{ COMPANY.inn }} · <a href="mailto:{{ COMPANY.email }}">{{ COMPANY.email }}</a></span>
-    {% footer_links %}
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="/" aria-label="Падача">падача<span class="brand-symbol" aria-hidden="true">✳</span></a>
+      <nav class="foot-links" aria-label="Разделы в подвале">{% footer_links %}</nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© {% now "Y" %} {{ COMPANY.name }} · ИНН {{ COMPANY.inn }}</span>
+      <a href="mailto:{{ COMPANY.email }}">{{ COMPANY.email }}</a>
+    </div>
   </div>
 </footer>
 <script>
   (function () {
-    var btn = document.getElementById("theme");
-    if (btn) btn.addEventListener("click", function () {
-      var root = document.documentElement;
-      var dark = !(root.getAttribute("data-theme") === "light" ||
-                   (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: light)").matches));
-      var next = dark ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("padacha-theme", next); } catch (e) {}
-    });
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a || typeof ym !== "function") return;

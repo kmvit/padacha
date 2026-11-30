@@ -63,6 +63,7 @@ def header(url: str) -> str:
     pages = "\n".join(
         f'      <a href="{href}"{current(url, href)}>{name}</a>' for href, name in PAGES
     )
+    connect_href = "/#call" if url in ("/soglasie/", "/api/lead/") else "#call"
     return f"""<header>
   <div class="wrap nav">
     <a class="brand lg" href="/" aria-label="Падача">падача<span class="brand-symbol" aria-hidden="true">✳</span></a>
@@ -76,7 +77,7 @@ def header(url: str) -> str:
       {SUN}
       {MOON}
     </button>
-    <a class="btn sm" href="#call">Подключить</a>
+    <a class="btn sm" href="{connect_href}">Подключить</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
       <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -89,7 +90,7 @@ def footer_links() -> str:
     links = [("/", "Главная")] + [(h, n) for h, n, _ in FEATURES] + [
         *[(h, n) for h, n, _ in FORMATS], ("/sravnenie/", "Сравнение"), ("/blog/", "Статьи"),
     ]
-    return "<span>" + " · ".join(f'<a href="{h}">{n}</a>' for h, n in links) + "</span>"
+    return "\n".join(f'<a href="{h}">{n}</a>' for h, n in links)
 
 
 def home_footer_links() -> str:
