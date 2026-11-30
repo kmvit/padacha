@@ -59,6 +59,7 @@ def submit(request):
         venue=venue if venue in Lead.Venue.values else "",
         comment=cut("comment", 2000),
         consent_at=timezone.now(),
+        telegram_pending=True,
         page=cut("page", 300),
         referrer=cut("referrer", 500),
         ip=ip,

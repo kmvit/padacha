@@ -30,6 +30,8 @@ ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split("
 ALLOWED_HOSTS += [h for h in ("127.0.0.1", "localhost") if h not in ALLOWED_HOSTS]
 CSRF_TRUSTED_ORIGINS = [o for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 ADMIN_PATH = os.getenv("ADMIN_PATH", "upravlenie/")
+TELEGRAM_LEADS_BOT_TOKEN = os.getenv("TELEGRAM_LEADS_BOT_TOKEN", "").strip()
+TELEGRAM_LEADS_CHAT_ID = os.getenv("TELEGRAM_LEADS_CHAT_ID", "").strip()
 
 SITE_URL = "https://padacha.ru"
 METRIKA = 112273830

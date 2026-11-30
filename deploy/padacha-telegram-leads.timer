@@ -1,0 +1,10 @@
+[Unit]
+Description=Проверка очереди уведомлений о заявках padacha.ru
+
+[Timer]
+OnActiveSec=1s
+OnCalendar=minutely
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

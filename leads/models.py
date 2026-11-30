@@ -22,6 +22,7 @@ class Lead(models.Model):
     comment = models.TextField("Комментарий", blank=True)
     consent_at = models.DateTimeField("Согласие на обработку ПД", null=True, blank=True,
                                       help_text="Когда посетитель поставил галочку (152-ФЗ).")
+    telegram_pending = models.BooleanField(default=False, db_index=True, editable=False)
 
     status = models.CharField("Статус", max_length=10, choices=Status.choices, default=Status.NEW)
     note = models.TextField("Заметка", blank=True, help_text="Для себя: о чём договорились, когда перезвонить.")

@@ -14,6 +14,7 @@ ssh -J vpn -p 49263 root@cf24caf415b6.vps.myjino.ru
 | сайт: страницы, статьи, заявки, админка | `padacha-web` | 127.0.0.1:8120 |
 | ассистент на главной | `padacha-assistant` | 127.0.0.1:8101 (8100 — ассистент hack-its) |
 | отправка новых статей в IndexNow | `padacha-indexnow.timer` | раз в 15 минут |
+| уведомления о заявках в Telegram | `padacha-telegram-leads.timer` | раз в минуту, если настроен |
 | стили, картинки, `robots.txt` (`public/`) | nginx | — |
 
 TLS снимает прокси Jino (195.161.41.70), nginx на VPS слушает только :80 —
@@ -128,6 +129,33 @@ cd /opt/padacha && git pull --ff-only
 systemctl restart padacha-web        # миграции и статика админки — при старте
 systemctl restart padacha-assistant  # если менялся assistant/
 ```
+
+## Уведомления о заявках в Telegram
+
+Откройте созданного бота и нажмите «Старт» для личных уведомлений. Для
+уведомлений команды добавьте бота в закрытую группу, разрешите ему отправлять
+сообщения и отправьте в группе `/start@имя_бота`. Числовой ID нужного чата
+можно узнать по `message.chat.id` этого сообщения через [Telegram Bot API](https://core.telegram.org/bots/api#getupdates).
+
+В серверном `/opt/padacha/.env` задайте `TELEGRAM_LEADS_BOT_TOKEN` (токен от
+BotFather) и `TELEGRAM_LEADS_CHAT_ID` (числовой ID чата, со знаком минус для
+группы). Токен храните в `.env`, который исключён из Git.
+
+После обновления кода из Git и завершения миграций при запуске `padacha-web`:
+
+```bash
+cd /opt/padacha
+install -m 644 deploy/padacha-telegram-leads.service deploy/padacha-telegram-leads.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now padacha-telegram-leads.timer
+```
+
+Отправьте тестовую заявку с сайта и проверьте, что бот прислал её номер и
+кнопку «Открыть заявку». Имя, контакт и комментарий доступны в админке после
+входа. Уведомление обычно приходит в течение минуты. При ошибке Telegram
+заявка остаётся в очереди до следующей попытки. Заявки, сохранённые до
+установки обновления, рассылаться не будут. Ошибки можно посмотреть командой
+`journalctl -u padacha-telegram-leads.service`.
 
 ## Бэкап
 
