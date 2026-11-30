@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block head %}
 {% include "partials/brand_head.html" %}
-<link rel="stylesheet" href="/home-shift.css?v=27">
+<link rel="stylesheet" href="/home-shift.css?v=28">
 <!-- Yandex.Metrika: общий счётчик сайта -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={{ METRIKA }}','ym');ym({{ METRIKA }},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script>
 {% if meta.jsonld %}<script type="application/ld+json">{{ meta.jsonld|safe }}</script>{% endif %}
@@ -31,42 +31,46 @@
             <button type="button" data-hero-mode="counter" aria-pressed="true" aria-controls="hero-counter">Стойка</button>
             <button type="button" data-hero-mode="hall" aria-pressed="false" aria-controls="hero-hall">Зал</button>
           </div>
-          <figure class="hero-story-media" id="hero-counter" data-hero-scene="counter">
-            <video controls muted playsinline preload="metadata" width="960" height="540" poster="/hero-order/poster.webp?v=2" aria-label="Гость выбирает капучино, заказ появляется у бариста, гость оплачивает картой" aria-describedby="hero-story-steps">
-              <source src="/hero-order/order.mp4?v=2" type="video/mp4">
-              <img src="/hero-order/poster.webp?v=2" width="960" height="540" alt="Телефон гостя, планшет бариста и терминал на стойке кафе">
-            </video>
-            <figcaption>
-              <ol id="hero-story-steps">
-                <li data-hero-step="0">Гость выбирает</li>
-                <li data-hero-step="1.76">Заказ получает бариста или кухня</li>
-                <li data-hero-step="3.32">Гость оплачивает</li>
-              </ol>
-              <label class="hero-story-scrub">
-                <span><span class="hero-story-wheel">Колесо</span><span class="hero-story-touch">Свайп</span> по первому экрану или ползунок</span>
-                <input type="range" min="0" max="100" step="1" value="0" aria-label="Перемотать видео заказа" disabled>
-              </label>
-            </figcaption>
-          </figure>
-          <figure class="hero-story-media" id="hero-hall" data-hero-scene="hall" hidden>
-            <video controls muted playsinline preload="none" width="960" height="540" poster="/hero-order/hall-poster.webp" aria-label="Официант принимает заказ, кухня и бар готовят его, официант подаёт блюда, гость оплачивает" aria-describedby="hero-hall-steps">
-              <source src="/hero-order/hall.mp4" type="video/mp4">
-              <img src="/hero-order/hall-poster.webp" width="960" height="540" alt="Официант принимает заказ, рядом экраны кухни, бара и кассира">
-            </video>
-            <figcaption>
-              <ol id="hero-hall-steps">
-                <li data-hero-step="0">Официант</li>
-                <li data-hero-step="1.65">Кухня и бар</li>
-                <li data-hero-step="3.35">К выдаче</li>
-                <li data-hero-step="5">Подача</li>
-                <li data-hero-step="6.65">Оплата</li>
-              </ol>
-              <label class="hero-story-scrub">
-                <span><span class="hero-story-wheel">Колесо</span><span class="hero-story-touch">Свайп</span> по первому экрану или ползунок</span>
-                <input type="range" min="0" max="100" step="1" value="0" aria-label="Перемотать видео заказа" disabled>
-              </label>
-            </figcaption>
-          </figure>
+          <div class="hero-story-track">
+            <div class="hero-story-pin">
+              <figure class="hero-story-media" id="hero-counter" data-hero-scene="counter">
+                <video controls muted playsinline preload="metadata" width="960" height="540" poster="/hero-order/poster.webp?v=2" aria-label="Гость выбирает капучино, заказ появляется у бариста, гость оплачивает картой" aria-describedby="hero-story-steps">
+                  <source src="/hero-order/order.mp4?v=2" type="video/mp4">
+                  <img src="/hero-order/poster.webp?v=2" width="960" height="540" alt="Телефон гостя, планшет бариста и терминал на стойке кафе">
+                </video>
+                <figcaption>
+                  <ol id="hero-story-steps">
+                    <li data-hero-step="0">Гость выбирает</li>
+                    <li data-hero-step="1.76">Заказ получает бариста или кухня</li>
+                    <li data-hero-step="3.32">Гость оплачивает</li>
+                  </ol>
+                  <label class="hero-story-scrub">
+                    <span><span class="hero-story-wheel">Колесо по первому экрану</span><span class="hero-story-touch">Прокрутка</span> или ползунок</span>
+                    <input type="range" min="0" max="100" step="1" value="0" aria-label="Перемотать видео заказа" disabled>
+                  </label>
+                </figcaption>
+              </figure>
+              <figure class="hero-story-media" id="hero-hall" data-hero-scene="hall" hidden>
+                <video controls muted playsinline preload="none" width="960" height="540" poster="/hero-order/hall-poster.webp" aria-label="Официант принимает заказ, кухня и бар готовят его, официант подаёт блюда, гость оплачивает" aria-describedby="hero-hall-steps">
+                  <source src="/hero-order/hall.mp4" type="video/mp4">
+                  <img src="/hero-order/hall-poster.webp" width="960" height="540" alt="Официант принимает заказ, рядом экраны кухни, бара и кассира">
+                </video>
+                <figcaption>
+                  <ol id="hero-hall-steps">
+                    <li data-hero-step="0">Официант</li>
+                    <li data-hero-step="1.65">Кухня и бар</li>
+                    <li data-hero-step="3.35">К выдаче</li>
+                    <li data-hero-step="5">Подача</li>
+                    <li data-hero-step="6.65">Оплата</li>
+                  </ol>
+                  <label class="hero-story-scrub">
+                    <span><span class="hero-story-wheel">Колесо по первому экрану</span><span class="hero-story-touch">Прокрутка</span> или ползунок</span>
+                    <input type="range" min="0" max="100" step="1" value="0" aria-label="Перемотать видео заказа" disabled>
+                  </label>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -246,5 +250,5 @@
   <section class="contact" id="call"><div class="wrap contact-grid"><div><h2>Обсудим подключение<br>вашего заведения</h2><p>Оставьте контакт. Свяжемся в течение рабочего дня, уточним, как вы принимаете заказы и чем пользуетесь для оплаты, и покажем подходящий сценарий.</p>{% include "partials/site_contacts.html" %}</div><div class="contact-form">{% include "partials/lead_form.html" %}</div></div></section>
 </main>
 <footer class="wrap footer"><div class="footer-top"><a class="brand" href="/">падача<span class="brand-symbol" aria-hidden="true">✳</span></a><a href="#demo">Открыть демо</a></div><div class="footer-bottom"><span>© {% now "Y" %} {{ COMPANY.name }} · ИНН {{ COMPANY.inn }}</span><a href="mailto:{{ COMPANY.email }}">{{ COMPANY.email }}</a><a href="/soglasie/">Персональные данные</a></div></footer>
-<script src="/home-shift.js?v=13" defer></script>
+<script src="/home-shift.js?v=14" defer></script>
 {% endblock %}
