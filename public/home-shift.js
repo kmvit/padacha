@@ -37,6 +37,7 @@
   var scenes = Array.from(story.querySelectorAll('[data-hero-scene]'));
   var players = new Map();
   var current;
+  var gesture;
 
   function mount(scene) {
     var video = scene.querySelector('video');
@@ -90,15 +91,15 @@
       refreshSlider();
     }
 
-    function onWheel(event) {
-      if (slider.disabled || event.ctrlKey || !event.cancelable || !event.deltaY) return;
-      var units = [1, 16, 520][event.deltaMode];
-      var next = Math.max(0, Math.min(1, progress + event.deltaY * units / 520));
-      if (next === progress) return;
-      event.preventDefault();
+    function scrub(delta, distance) {
+      if (slider.disabled) return 0;
+      var next = Math.max(0, Math.min(1, progress + delta / distance));
+      if (next === progress) return 0;
+      var consumed = (next - progress) * distance;
       progress = next;
       slider.value = String(Math.round(progress * 100));
       schedule();
+      return consumed;
     }
 
     slider.addEventListener('input', function () {
@@ -111,7 +112,7 @@
     reducedMotion.addEventListener('change', syncMode);
     syncMode();
     if (deferredLoad) video.load();
-    return { video: video, onWheel: onWheel };
+    return { video: video, scrub: scrub };
   }
 
   function show(mode) {
@@ -134,7 +135,55 @@
   });
   show('counter');
   hero.addEventListener('wheel', function (event) {
-    players.get(current).onWheel(event);
+    if (event.ctrlKey || !event.cancelable || !event.deltaY) return;
+    var units = [1, 16, 520][event.deltaMode];
+    if (players.get(current).scrub(event.deltaY * units, 520)) event.preventDefault();
   }, { passive: false });
+  hero.addEventListener('touchstart', function (event) {
+    gesture = null;
+    if (event.touches.length !== 1 || event.target.closest('input')) return;
+    var touch = event.touches[0];
+    gesture = { x: touch.clientX, y: touch.clientY, scene: current, mode: null };
+  }, { passive: true });
+  hero.addEventListener('touchmove', function (event) {
+    if (!gesture) return;
+    if (event.touches.length !== 1 || !event.cancelable || gesture.scene !== current) {
+      gesture = null;
+      return;
+    }
+
+    var touch = event.touches[0];
+    var delta = gesture.y - touch.clientY;
+    if (!gesture.mode) {
+      var horizontal = Math.abs(touch.clientX - gesture.x);
+      if (Math.max(horizontal, Math.abs(delta)) < 6) return;
+      if (horizontal >= Math.abs(delta)) {
+        gesture = null;
+        return;
+      }
+    }
+
+    var consumed = gesture.mode === 'scroll' ? 0 : players.get(current).scrub(delta, 320);
+    if (!consumed && !gesture.mode) {
+      gesture = null;
+      return;
+    }
+
+    event.preventDefault();
+    gesture.y = touch.clientY;
+    // Once the browser has ceded this swipe, pass its remaining travel to the page.
+    var remainder = delta - consumed;
+    if (gesture.mode === 'scroll' || Math.abs(remainder) > .01) {
+      gesture.mode = 'scroll';
+      window.scrollBy({ top: remainder, behavior: 'instant' });
+    } else {
+      gesture.mode = 'scrub';
+    }
+  }, { passive: false });
+  function endGesture() {
+    gesture = null;
+  }
+  hero.addEventListener('touchend', endGesture, { passive: true });
+  hero.addEventListener('touchcancel', endGesture, { passive: true });
   modes.hidden = false;
 })();
