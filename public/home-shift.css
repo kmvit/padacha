@@ -95,7 +95,7 @@ h1 > span { color: var(--accent); }
 @media (max-width: 1000px) and (pointer: coarse) {
   .hero-story-wheel { display: none; }
   .hero-story-touch { display: inline; }
-  .hero-story-track.is-scroll-linked::after { content: ''; display: block; height: 280px; }
+  .hero-story-track.is-scroll-linked::after { content: ''; display: block; height: 340px; }
   .is-scroll-linked > .hero-story-pin { position: sticky; top: 0; }
 }
 .system-preview { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }

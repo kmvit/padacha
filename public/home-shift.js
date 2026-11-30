@@ -153,7 +153,7 @@
       video: video,
       ready: function () { return !slider.disabled; },
       setProgress: setProgress,
-      wheel: function (delta) { return !slider.disabled && setProgress(progress + delta / 520); }
+      wheel: function (delta) { return !slider.disabled && setProgress(progress + delta / 620); }
     };
   }
 
