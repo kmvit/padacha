@@ -32,6 +32,7 @@ CSRF_TRUSTED_ORIGINS = [o for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split("
 ADMIN_PATH = os.getenv("ADMIN_PATH", "upravlenie/")
 TELEGRAM_LEADS_BOT_TOKEN = os.getenv("TELEGRAM_LEADS_BOT_TOKEN", "").strip()
 TELEGRAM_LEADS_CHAT_ID = os.getenv("TELEGRAM_LEADS_CHAT_ID", "").strip()
+TELEGRAM_LEADS_PROXY_URL = os.getenv("TELEGRAM_LEADS_PROXY_URL", "").strip()
 
 SITE_URL = "https://padacha.ru"
 METRIKA = 112273830

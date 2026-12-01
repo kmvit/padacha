@@ -15,6 +15,7 @@ ssh -J vpn -p 49263 root@cf24caf415b6.vps.myjino.ru
 | ассистент на главной | `padacha-assistant` | 127.0.0.1:8101 (8100 — ассистент hack-its) |
 | отправка новых статей в IndexNow | `padacha-indexnow.timer` | раз в 15 минут |
 | уведомления о заявках в Telegram | `padacha-telegram-leads.timer` | раз в минуту, если настроен |
+| SSH-туннель для Telegram | `padacha-telegram-tunnel` | SOCKS5 на 127.0.0.1:18126 |
 | стили, картинки, `robots.txt` (`public/`) | nginx | — |
 
 TLS снимает прокси Jino (195.161.41.70), nginx на VPS слушает только :80 —
@@ -141,12 +142,31 @@ systemctl restart padacha-assistant  # если менялся assistant/
 BotFather) и `TELEGRAM_LEADS_CHAT_ID` (числовой ID чата, со знаком минус для
 группы). Токен храните в `.env`, который исключён из Git.
 
+На hackit запросы к Telegram идут через SSH SOCKS на тот же VPN, что и
+туннель tourplanner. На hackit создайте отдельный ключ для туннеля:
+
+```bash
+install -d -m 700 /etc/padacha-telegram-tunnel
+ssh-keygen -t ed25519 -N '' -C padacha-telegram-tunnel -f /etc/padacha-telegram-tunnel/ssh_key
+```
+
+На VPN добавьте публичный ключ в `authorized_keys` отдельного пользователя
+`padacha-tg` с префиксом `restrict,port-forwarding,permitopen="api.telegram.org:443"`.
+В конфигурации sshd для этого пользователя разрешите только локальный TCP
+форвардинг (`AllowTcpForwarding local`), запретите доступ по паролю и
+открытие сессий (`MaxSessions 0`).
+В `/etc/padacha-telegram-tunnel/known_hosts` на hackit установите уже
+проверенный ключ хоста VPN для `54.37.18.238`. Приватный ключ остаётся
+на hackit, systemd передаёт его SSH через `LoadCredential`.
+
 После обновления кода из Git и завершения миграций при запуске `padacha-web`:
 
 ```bash
 cd /opt/padacha
-install -m 644 deploy/padacha-telegram-leads.service deploy/padacha-telegram-leads.timer /etc/systemd/system/
+install -m 644 deploy/padacha-telegram-tunnel.service deploy/padacha-telegram-leads.service deploy/padacha-telegram-leads.timer /etc/systemd/system/
 systemctl daemon-reload
+systemctl enable --now padacha-telegram-tunnel.service
+curl --noproxy '' --proxy socks5h://127.0.0.1:18126 -I https://api.telegram.org/
 systemctl enable --now padacha-telegram-leads.timer
 ```
 
