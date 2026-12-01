@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-DynamicUser=true
+User=padacha-telegram-tunnel
 LoadCredential=ssh_key:/etc/padacha-telegram-tunnel/ssh_key
 LoadCredential=known_hosts:/etc/padacha-telegram-tunnel/known_hosts
 ExecStart=/usr/bin/ssh -F /dev/null -NT -i %d/ssh_key \
@@ -15,6 +15,10 @@ ExecStart=/usr/bin/ssh -F /dev/null -NT -i %d/ssh_key \
     -D 127.0.0.1:18126 padacha-tg@54.37.18.238
 Restart=always
 RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
 
 [Install]
 WantedBy=multi-user.target

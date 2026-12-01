@@ -163,6 +163,7 @@ ssh-keygen -t ed25519 -N '' -C padacha-telegram-tunnel -f /etc/padacha-telegram-
 
 ```bash
 cd /opt/padacha
+systemd-sysusers /opt/padacha/deploy/padacha-telegram-tunnel.sysusers.conf
 install -m 644 deploy/padacha-telegram-tunnel.service deploy/padacha-telegram-leads.service deploy/padacha-telegram-leads.timer /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now padacha-telegram-tunnel.service
