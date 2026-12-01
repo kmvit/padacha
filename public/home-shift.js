@@ -154,7 +154,7 @@
       video: video,
       ready: function () { return !slider.disabled; },
       setProgress: setProgress,
-      wheel: function (delta) { return !slider.disabled && setProgress(progress + delta / wheelDistance); }
+      wheel: function (delta) { return active && setProgress(progress + delta / wheelDistance); }
     };
   }
 
@@ -190,11 +190,14 @@
     button.addEventListener('click', function () { show(button.dataset.heroMode); });
   });
   show('counter');
-  hero.addEventListener('wheel', function (event) {
+  document.addEventListener('wheel', function (event) {
     if (mobileScroll.matches || event.ctrlKey || !event.cancelable || !event.deltaY) return;
+    var bounds = hero.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= window.innerHeight || event.clientY >= bounds.bottom) return;
+    if (event.target.closest('input, select, textarea, [contenteditable="true"]')) return;
     var units = [1, 16, 520][event.deltaMode];
     if (players.get(current).wheel(event.deltaY * units)) event.preventDefault();
-  }, { passive: false });
+  }, { passive: false, capture: true });
   window.addEventListener('scroll', syncScroll, { passive: true });
   mobileScroll.addEventListener('change', syncTrack);
   modes.hidden = false;
