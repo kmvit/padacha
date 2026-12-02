@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block head %}
 {% include "partials/brand_head.html" %}
-<link rel="stylesheet" href="/home-shift.css?v=37">
+<link rel="stylesheet" href="/home-shift.css?v=39">
 <!-- Yandex.Metrika: общий счётчик сайта -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={{ METRIKA }}','ym');ym({{ METRIKA }},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script>
 {% if meta.jsonld %}<script type="application/ld+json">{{ meta.jsonld|safe }}</script>{% endif %}
@@ -26,6 +26,10 @@
         <li>
           <h2><a href="#order-channels">Онлайн-меню, заказы и оплата <span aria-hidden="true">↓</span></a></h2>
           <p>Меню по ссылке или QR-коду. Заказы с телефона, у стойки и у официанта. Оплата онлайн или на месте. <a href="#menu-catalog">Каталог с порциями и опциями</a>.</p>
+        </li>
+        <li>
+          <h2><a href="#delivery">Доставка и самовывоз <span aria-hidden="true">↓</span></a></h2>
+          <p>Принимайте заказы через меню кафе с онлайн-оплатой. Выдавайте их у стойки или вызывайте курьера через Яндекс Доставку.</p>
         </li>
         <li>
           <h2><a href="#hero-order">Касса, официанты, кухня и бар <span aria-hidden="true">↓</span></a></h2>
@@ -131,6 +135,28 @@
           <img src="/menu-pay.webp" width="780" height="1688" alt="Экран оформления и оплаты заказа" loading="lazy">
         </figure>
       </div>
+      <section class="delivery" id="delivery" aria-labelledby="delivery-title">
+        <div class="delivery-heading">
+          <h3 id="delivery-title">Доставка и самовывоз</h3>
+          <p>Гость открывает онлайн-меню кафе, собирает корзину, выбирает доставку или самовывоз и оплачивает заказ онлайн.</p>
+        </div>
+        <div class="delivery-modes">
+          <article>
+            <img src="/delivery-courier.webp" width="1200" height="800" alt="Сотрудник кафе передаёт заказ курьеру" loading="lazy" decoding="async">
+            <h4>Доставка</h4>
+            <p>Гость указывает адрес и видит стоимость, примерное время и минимальную сумму заказа. За пределами зоны можно сменить адрес или выбрать самовывоз с той же корзиной.</p>
+          </article>
+          <article>
+            <img src="/delivery-pickup.webp" width="1200" height="800" alt="Гость забирает заказ у стойки кафе" loading="lazy" decoding="async">
+            <h4>Самовывоз</h4>
+            <p>Гость видит адрес кафе и время готовности, а затем забирает уже оплаченный заказ.</p>
+          </article>
+        </div>
+        <dl class="feature-details">
+          <div><dt>Управление заказами</dt><dd>Оплаченные заказы появляются у сотрудников в разделе «Доставка и самовывоз». Кафе задаёт зону, график, цену доставки для гостя и минимальную сумму заказа.</dd></div>
+          <div><dt>Интеграция с Яндекс Доставкой</dt><dd>Когда заказ готов, сотрудник видит стоимость доставки для кафе, подтверждает вызов курьера и отслеживает его статус. Для подключения нужны онлайн-оплата и ключи Яндекс Доставки.</dd></div>
+        </dl>
+      </section>
     </div>
   </section>
   <section class="menu-catalog wrap" id="menu-catalog" aria-labelledby="menu-catalog-title">
