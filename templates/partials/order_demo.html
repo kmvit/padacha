@@ -1,0 +1,49 @@
+<section id="hero-order" class="order-story" aria-labelledby="order-story-title">
+  <div class="wrap">
+    <div class="order-demo-intro">
+      <div><h2 id="order-story-title">Заказ № 17</h2>
+      <p>Пройдите одну смену в миниатюре. Выберите блюда, примите заказ и рассчитайте гостя.</p></div>
+    </div>
+    <div id="service-demo" hidden>
+      <fieldset class="service-modes">
+        <legend>Выберите формат обслуживания</legend>
+        <button type="button" data-mode="counter" aria-pressed="true"><strong>У стойки</strong><small>Бариста выдаёт заказ по номеру</small></button>
+        <button type="button" data-mode="hall" aria-pressed="false"><strong>В зале</strong><small>Кухня и бар готовят для столика</small></button>
+      </fieldset>
+      <ol class="order-progress" aria-label="Ход заказа">
+        <li>Меню</li><li>Готовим</li><li>Выдача</li><li>Оплата</li>
+      </ol>
+      <div class="service-layout">
+        <section class="service-panel guest-phone"><p class="service-caption" id="guest-location"></p><h3>Меню гостя</h3>
+          <div id="service-menu"></div><div class="service-total"><span>Сумма заказа</span><strong id="order-sum"></strong></div>
+          <p role="status" id="guest-message"></p><button class="button" id="send-ticket" type="button">Передать заказ</button>
+          <button class="button" id="pay-ticket" type="button" hidden>Оплатить</button>
+        </section>
+        <span class="order-transfer" aria-hidden="true">№ 17</span>
+        <section class="service-panel service-ticket"><div class="station-photo"><p class="service-caption" id="ticket-location"></p>
+          <h3 id="service-role"></h3></div><div id="ticket-lines"></div>
+          <div id="counter-handoff"><button class="button" type="button" id="finish-ticket" hidden>Выдать заказ</button></div>
+          <section class="waiter-screen" id="waiter-screen" aria-labelledby="waiter-title" hidden>
+            <header><h4 id="waiter-title">Экран официанта</h4><span>Стол 7</span></header>
+            <p id="waiter-status" role="status"></p>
+            <ul id="waiter-items"></ul>
+            <div id="waiter-handoff"></div>
+          </section>
+          <div class="order-terminal" id="order-terminal" role="group" aria-labelledby="terminal-state" tabindex="-1" hidden>
+            <div class="terminal-screen">
+              <small id="terminal-reference"></small>
+              <strong id="terminal-total"></strong>
+              <span id="terminal-state"></span>
+            </div>
+            <div class="terminal-reader" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="terminal-slip" id="terminal-slip" hidden><span>Чек № 17</span><strong id="terminal-receipt-total"></strong></div>
+          </div>
+        </section>
+      </div>
+      <details class="recipe-ledger"><summary>Склад по этому заказу</summary>
+        <p id="stock-caption"></p><div id="stock-lines"></div>
+      </details>
+    </div>
+    <noscript><p>У стойки бариста получает весь заказ. В зале кухня готовит еду, бар — напитки. После продажи склад учитывает расход ингредиентов по техкартам порций. <a href="/sklad/">Подробнее о складе</a></p></noscript>
+  </div>
+</section>

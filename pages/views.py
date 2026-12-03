@@ -57,6 +57,7 @@ def page_view(request, path: str = ""):
         choice = request.GET.get("design") if settings.DEBUG else None
         if choice != "current":
             designs = {
+                "order": "pages/home_order.html",
                 "calm": "pages/home_calm.html",
                 "journal": "pages/home_journal.html",
             }
