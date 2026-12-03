@@ -387,3 +387,25 @@ h3 { font-size: 28px; }
   .demo-actions { width: 100%; }
   .demo-actions .button { width: 100%; }
 }
+
+.mobile-order-preview { display:none; }
+@media (max-width:760px) {
+  .hero-overview { grid-template-columns:minmax(0,1fr); grid-template-areas:'heading' 'preview' 'benefits' 'actions'; gap:20px; }
+  .header { padding-block:12px 8px; gap:4px 12px; }
+  .hero-heading > p:not(.hero-offer) { display:none; }
+  .hero-heading .hero-offer { margin-top:12px; font-size:1rem; color:var(--muted); font-weight:400; }
+  .mobile-order-preview {
+    grid-area:preview; display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+    min-height:clamp(170px,48vw,280px); padding:18px; border-radius:var(--radius);
+    background:linear-gradient(0deg,#171009eb,transparent 83%),url('/process-counter-order.webp') center 40% / cover;
+    color:#fff;
+  }
+  .mobile-order-preview small { display:block; font-size:.875rem; }
+  .mobile-order-preview strong { display:block; font:700 clamp(20px,5vw,30px)/1.2 var(--font-display); letter-spacing:-.045em; }
+  .preview-arrow { display:grid; place-items:center; flex:0 0 42px; height:42px; border-radius:50%; background:var(--accent); color:var(--dark); font-size:22px; }
+  .hero-benefits { border-bottom:0; }
+  .hero-benefits li { padding:0; }
+  .hero-benefits li h2 { margin:0; font:600 1rem/1.3 var(--font-body); }
+  .hero-benefits h2 a { align-items:center; min-height:44px; }
+  .hero-benefits li p { display:none; }
+}
