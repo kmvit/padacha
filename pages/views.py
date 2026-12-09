@@ -22,7 +22,7 @@ ORG = {"@type": "Organization", "name": "Падача", "url": f"{settings.SITE_
 
 @require_safe
 def android(request):
-    version = "1.0.2"
+    version = "1.0.3"
     apk = f"downloads/padacha-{version}.apk"
     return render(request, "pages/android.html", {
         "meta": {
