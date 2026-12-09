@@ -4,6 +4,7 @@
 from django.conf import settings
 from django.contrib import admin
 from django.urls import path, re_path
+from django.views.generic import TemplateView
 
 from leads.views import submit
 from pages import views
@@ -15,6 +16,13 @@ admin.site.index_title = "Заявки, диалоги, страницы и ст
 urlpatterns = [
     path(settings.ADMIN_PATH, admin.site.urls),
     path("api/lead/", submit, name="lead"),
+    path("android/", views.android, name="android"),
+    path("android/privacy/", TemplateView.as_view(
+        template_name="pages/android_privacy.html",
+        extra_context={"meta": {"title": "Политика конфиденциальности Падачи для Android",
+                                "description": "Какие данные использует приложение и как запросить их удаление.",
+                                "path": "/android/privacy/"}},
+    ), name="android_privacy"),
     path("sitemap.xml", views.sitemap, name="sitemap"),
     path("blog/<slug:slug>/", views.article_view, name="article"),
 ]

@@ -20,6 +20,22 @@ from .models import ARTICLES, LEAD_FORM, Page
 ORG = {"@type": "Organization", "name": "Падача", "url": f"{settings.SITE_URL}/"}
 
 
+@require_safe
+def android(request):
+    version = "1.0.0"
+    apk = f"downloads/padacha-{version}.apk"
+    return render(request, "pages/android.html", {
+        "meta": {
+            "title": "Скачать Падачу для Android — приложение для кафе",
+            "description": "Установите Падачу на планшет для работы в зале, на стойке, кухне или в баре.",
+            "path": request.path,
+        },
+        "version": version,
+        "apk": "/" + apk,
+        "size": (settings.SITE_ROOT / apk).stat().st_size,
+    })
+
+
 def page_meta(page: Page, **extra) -> dict:
     return {
         "path": page.path, "title": page.title, "description": page.description,
