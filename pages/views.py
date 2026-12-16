@@ -21,7 +21,7 @@ ORG = {"@type": "Organization", "name": "Падача", "url": f"{settings.SITE_
 
 
 def android_context():
-    version = "1.0.5"
+    version = "1.0.6"
     apk = f"downloads/padacha-{version}.apk"
     return {"version": version, "apk": "/" + apk, "size": (settings.SITE_ROOT / apk).stat().st_size}
 
