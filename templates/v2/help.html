@@ -1,8 +1,9 @@
 {% extends "v2/base.html" %}
+{% load photos %}
 {% block main %}<main>
 <div class="wrap banding spread"><div><h1>Помощь и запуск</h1><p>Переходите с другой системы? Подготовьте меню с ценами, фотографии, список сотрудников и модель кассы. Для переноса бонусов понадобится файл с гостями и остатками.</p>
 <a class="button" href="#call">Задать вопрос</a></div>
-<img class="shot" src="/yatta/welcome.webp" alt=""></div>
+{% picture 'welcome' alt='' size='auto' css='shot' loading='eager' %}</div>
 {% include "partials/launch.html" %}
 <section class="wrap banding"><h2>База знаний</h2>
 <div class="reasons">

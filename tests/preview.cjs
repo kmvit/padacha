@@ -48,6 +48,16 @@ async function run(browser) {
     for (const width of [1440,960,390,320]) {
       await page.setViewportSize({width,height:844});
       assert.equal(await page.evaluate(() => document.body.scrollWidth),width,url);
+      if (new URL(url).pathname === '/') {
+        const image = await page.locator('#actors').boundingBox();
+        const text = await page.locator('.proof').boundingBox();
+        if (width > 900) {
+          assert.ok(Math.abs(image.x + image.width - text.x) < 2, 'Фото и текст должны быть рядом');
+          assert.ok(text.y < image.y + image.height);
+        } else {
+          assert.ok(text.y >= image.y + image.height - 1);
+        }
+      }
     }
   }
   console.log('Проверено страниц:', pages.length);

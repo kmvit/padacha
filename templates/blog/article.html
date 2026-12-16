@@ -1,4 +1,5 @@
 {% extends layout|default:"base.html" %}
+{% load photos %}
 {% block og_extra %}<meta property="article:published_time" content="{{ article.published_iso }}">
 <meta property="article:modified_time" content="{{ article.modified_iso }}">
 {% endblock %}
@@ -25,7 +26,7 @@
         {% for anchor, name in toc %}<li><a href="#{{ anchor }}">{{ name }}</a></li>{% endfor %}
       </ol></details>{% endif %}
       {{ first_half }}
-      {% if second_half %}<img class="inset" src="/yatta/{{ inset }}.webp" width="756" height="500" loading="lazy" alt="">{{ second_half }}{% endif %}
+      {% if second_half %}{% picture inset alt='' size='auto' css='inset' loading='lazy' %}{{ second_half }}{% endif %}
       <a class="under" href="/blog/?topic={{ article.topics.0|urlencode }}">Ещё по теме «{{ article.topics.0 }}» →</a>
       <script defer src="/v2/read.js"></script>
 {% else %}{{ article.body_html }}{% endif %}

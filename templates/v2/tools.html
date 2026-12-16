@@ -1,4 +1,5 @@
 {% extends "v2/base.html" %}
+{% load photos %}
 {% block main %}
 <main class="wrap banding toolbox">
 {% if current %}
@@ -8,7 +9,7 @@
 <section class="sheet" id="{{ current }}" aria-label="{{ calculator.0 }}">
 {% include "v2/calc_"|add:current|add:".html" %}
 </section>
-<div class="spread example"><img class="shot" src="/yatta/{{ calculator.4 }}.webp" alt="">
+<div class="spread example">{% picture calculator.4 alt='' size='auto' css='shot' loading='lazy' %}
 <div><h2>На примере</h2><p>{{ calculator.2 }}</p>
 {% if reading %}<a class="under" href="{{ reading.get_absolute_url }}">{{ reading.heading_line }} →</a>{% endif %}</div></div>
 <script defer src="/v2/tools.js?v=2"></script>
@@ -17,6 +18,6 @@
 <p>Проверьте цену блюда, прикиньте расходы за месяц или подготовьте ведомость к пересчёту. Регистрация не нужна.</p>
 {% endif %}
 <nav class="directory" aria-label="Инструменты">{% for code, item in tools.items %}{% if code != current %}
-<a href="/tools/{{ code }}/"><img src="/yatta/{{ item.4 }}.webp" alt="" loading="lazy"><div><h2>{{ item.0 }}</h2><p>{{ item.1 }}</p></div><span aria-hidden="true">↗</span></a>
+<a href="/tools/{{ code }}/">{% picture item.4 alt='' size='small' css='' loading='lazy' %}<div><h2>{{ item.0 }}</h2><p>{{ item.1 }}</p></div><span aria-hidden="true">↗</span></a>
 {% endif %}{% endfor %}</nav></main>
 {% endblock %}

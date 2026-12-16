@@ -1,5 +1,7 @@
 {% extends "base.html" %}
+{% load photos %}
 {% block head %}
+<link rel="preload" href="/yatta/fast/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 {% if meta.sandbox or meta.noindex %}
 <link rel="canonical" href="{{ meta.canonical }}">
 <meta property="og:image" content="{{ meta.image }}">
@@ -15,8 +17,8 @@
 <link rel="stylesheet" href="/home-order.css?v=release1">
 <script defer src="/home-shift.js"></script>
 {% endif %}
-<link rel="stylesheet" href="/yatta/style.css?v=5">
-<link rel="stylesheet" href="/v2/site.css?v=2">
+<link rel="stylesheet" href="/yatta/style.css?v=6">
+<link rel="stylesheet" href="/v2/site.css?v=3">
 <script defer src="/v2/site.js?v=3"{% if not meta.sandbox %} data-counter="{{ METRIKA }}"{% endif %}></script>
 {% endblock %}
 {% block body %}
@@ -39,7 +41,7 @@
   </nav>
   <a class="connect" href="{% if key %}/{% endif %}#call">Подключить ↗</a>
 </div></header>
-<div id="content" {% if legacy %}class="reading" style="--cover:url('/yatta/{{ photo }}.webp')"{% endif %}>
+<div id="content" {% if legacy %}class="reading" style="{% cover_vars photo %}"{% endif %}>
 {% block main %}{% endblock %}
 </div>
 <footer class="bottom"><div class="wrap">

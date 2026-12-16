@@ -1,0 +1,6 @@
+<picture class="art">
+  {% if responsive %}<source media="(max-width: 600px)" type="image/avif" srcset="/yatta/fast/{{ name }}-624.avif">
+  <source media="(max-width: 600px)" type="image/webp" srcset="/yatta/fast/{{ name }}-624.webp">{% endif %}
+  <source type="image/avif" srcset="/yatta/fast/{{ avif }}.avif">
+  <img {% if image_id %}id="{{ image_id }}" {% endif %}class="{{ css }}" src="/yatta/{{ webp }}.webp" width="756" height="504" loading="{{ loading }}" alt="{{ alt }}">
+</picture>

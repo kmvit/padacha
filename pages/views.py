@@ -199,7 +199,8 @@ def site_file(request, path: str):
     На сервере их отдаёт nginx, сюда такие запросы не доходят."""
     if any(part.startswith(".") for part in Path(path).parts):
         raise Http404
-    if path in ("hero-order/order.mp4", "hero-order/hall.mp4", "yatta/film.mp4", "yatta/loop.mp4"):
+    if path in ("hero-order/order.mp4", "hero-order/hall.mp4", "yatta/film.mp4", "yatta/loop.mp4",
+                "yatta/fast/loop-480.mp4", "yatta/fast/loop-720.mp4"):
         return serve_hero_video(request, path)
     return serve(request, path, document_root=settings.SITE_ROOT)
 

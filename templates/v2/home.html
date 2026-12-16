@@ -1,13 +1,14 @@
 {% extends "v2/base.html" %}
+{% load photos %}
 {% block main %}
 <main>
 {% include "partials/poster.html" %}
 <section class="wrap banding"><h2>Что у вас за заведение?</h2>
-<div class="venues">{% for f in formats %}<a href="/{{ f.0 }}/"><img src="/yatta/thumb/{{ f.2 }}.webp" width="480" height="320" alt="" loading="lazy">{{ f.1 }}</a>{% endfor %}</div></section>
+<div class="venues">{% for f in formats %}<a href="/{{ f.0 }}/">{% picture f.2 alt='' size='thumb' css='' loading='lazy' %}{{ f.1 }}</a>{% endfor %}</div></section>
 {% include "partials/episodes.html" %}
 <div class="wrap"><a class="tool-promo" href="/tools/"><span>Бесплатные инструменты</span> Техкарта, фудкост, оплата смен и план продаж <b>↗</b></a></div>
 {% include "partials/order_demo.html" %}
-<script defer src="/yatta/story.js?v=3"></script>
+<script defer src="/yatta/story.js?v=4"></script>
 <script defer src="/home-order.js?v=release1"></script>
 <section class="wrap banding" id="pricing"><h2>Стойка или зал?</h2>
 {% include "v2/plans.html" %}
@@ -27,10 +28,10 @@
 {% include "partials/launch.html" %}
 <section class="wrap banding latest">
 <div class="journal-head"><h2>Свежее в журнале</h2><a href="/blog/" class="under">Все статьи →</a></div>
-<div class="reasons">{% for a in latest %}<a href="{{ a.get_absolute_url }}"><img class="shot" width="756" height="500" loading="lazy" src="/yatta/{{ a.photo }}.webp" alt=""><small>{{ a.topics.0 }} · {{ a.minutes }} мин</small><h3>{{ a.heading_line }}</h3></a>{% endfor %}</div>
+<div class="reasons">{% for a in latest %}<a href="{{ a.get_absolute_url }}">{% picture a.photo alt='' size='small' css='shot' loading='lazy' %}<small>{{ a.topics.0 }} · {{ a.minutes }} мин</small><h3>{{ a.heading_line }}</h3></a>{% endfor %}</div>
 </section>
 {% include "partials/questions.html" %}
-<section id="call" class="contact"><div class="wrap contact-grid"><div><img class="shot" src="/yatta/welcome.webp" loading="lazy" alt="Повара встречают гостей"><h2>Расскажите о вашем заведении</h2><p>Свяжемся в течение рабочего дня и покажем Падачу на примере вашего меню.</p>{% include "partials/site_contacts.html" %}</div>
+<section id="call" class="contact"><div class="wrap contact-grid"><div>{% picture 'welcome' alt='Повара встречают гостей' size='auto' css='shot' loading='lazy' %}<h2>Расскажите о вашем заведении</h2><p>Свяжемся в течение рабочего дня и покажем Падачу на примере вашего меню.</p>{% include "partials/site_contacts.html" %}</div>
 {% include "partials/lead_form.html" %}</div></section>
 </main>
 {% endblock %}

@@ -10,7 +10,10 @@
       </div>
     </div>
     <div class="portrait">
-      <video muted playsinline loop preload="none" poster="/yatta/cover.jpg" src="/yatta/loop.mp4" aria-label="Шеф завязывает повязку на глазах у изумлённого напарника"></video>
+      <video muted playsinline loop preload="none" poster="/yatta/cover.jpg" aria-label="Шеф завязывает повязку на глазах у изумлённого напарника">
+        <source media="(max-width: 720px)" src="/yatta/fast/loop-480.mp4" type="video/mp4">
+        <source src="/yatta/fast/loop-720.mp4" type="video/mp4">
+      </video>
       <button id="motion" aria-label="Включить видео">▶</button>
     </div>
   </div>

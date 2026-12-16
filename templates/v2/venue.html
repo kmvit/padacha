@@ -1,3 +1,4 @@
+{% load photos %}
 <section class="banding">
   <h2>{{ venue.headline }}</h2>
   <div class="reasons">{% for heading, text, path in venue.steps %}
@@ -5,7 +6,7 @@
   {% endfor %}</div>
 </section>
 <div class="spread sample">
-  <img class="shot" src="/yatta/{{ venue.photo }}.webp" loading="lazy" alt="">
+  {% picture venue.photo alt='' size='auto' css='shot' loading='lazy' %}
   <div><h2>Пример меню</h2>
     <dl>{% for dish, price in venue.menu %}<div><dt>{{ dish }}</dt><dd>{{ price }} ₽</dd></div>{% endfor %}</dl>
     <a class="under" href="/tools/recipe/">Рассчитать себестоимость →</a></div>

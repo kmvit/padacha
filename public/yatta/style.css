@@ -1,4 +1,4 @@
-@font-face{font-family:Unbounded;src:url(unbounded.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(fast/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{--red:#c52a14;--bg:#141824;--surface:#202636;--line:#393f50;--ink:#fff5e0;--accent:#ffb438}
 .concept-bar{display:none}
 .header{min-height:84px}
@@ -14,6 +14,7 @@
 .actions a:hover{background:white}
 .poster button,.episodes button,#film button{color:inherit;border:0;background:none;padding:0}
 .actions button:hover{text-decoration:underline}
+.art{display:block;min-width:0}
 .portrait{position:relative;min-height:min(47vw,780px)}
 .portrait video{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 25%}
 #motion,#film button{position:absolute;bottom:18px;right:18px;background:#1119;border:1px solid #fff9;border-radius:50%;width:44px;height:44px;color:white}
@@ -42,12 +43,12 @@
   .proof{padding:24px 20px}
   .dialogue{max-width:460px}
 }
-#service-demo[data-mode] .service-layout:before{background:linear-gradient(90deg,#14182433,#141824e8),url(facade.jpg) center 44%/cover}
-.reaction{height:clamp(155px,17vw,290px);background:url(open.jpg) center 37%/cover;border-radius:10px;overflow:hidden;margin-bottom:16px;display:flex}
+#service-demo[data-mode] .service-layout:before{background:linear-gradient(90deg,#14182433,#141824e8),url(fast/facade-640.webp) center 44%/cover}
+.reaction{height:clamp(155px,17vw,290px);background:url(fast/open-640.webp) center 37%/cover;border-radius:10px;overflow:hidden;margin-bottom:16px;display:flex}
 .reaction img{display:none;width:50%;object-fit:cover}
-[data-scene=sent] .reaction{background-image:url(chefs.jpg);background-position:center 23%}
-[data-scene=cook] .reaction{background-image:url(noodles.jpg)}
-[data-scene=serve] .reaction{background-image:url(serve.jpg);background-position:center 69%}
+[data-scene=sent] .reaction{background-image:url(fast/chefs-640.webp);background-position:center 23%}
+[data-scene=cook] .reaction{background-image:url(fast/noodles-640.webp)}
+[data-scene=serve] .reaction{background-image:url(fast/serve-640.webp);background-position:center 69%}
 [data-scene=done] .reaction img{display:block}
 [data-scene=done] .reaction img:first-child{object-position:center 72%}
 @media(max-width:950px){
@@ -116,4 +117,13 @@
   .faq-heading .shift-frame{aspect-ratio:1.7}
   .video-feature .shift-frame{display:none}
   .shift-frame .dialogue{font-size:clamp(15px,3.8vw,22px)}
+}
+
+#service-demo[data-mode]:not(.in-range) .service-layout:before,#service-demo:not(.in-range) .reaction{background-image:none}
+@supports (background-image:image-set(url("a.avif") type("image/avif"))){
+  #service-demo[data-mode].in-range .service-layout:before{background-image:linear-gradient(90deg,#14182433,#141824e8),image-set(url(fast/facade-640.avif) type("image/avif"),url(fast/facade-640.webp) type("image/webp"))}
+  [data-scene=menu].in-range .reaction{background-image:image-set(url(fast/open-640.avif) type("image/avif"),url(fast/open-640.webp) type("image/webp"))}
+  [data-scene=sent].in-range .reaction{background-image:image-set(url(fast/chefs-640.avif) type("image/avif"),url(fast/chefs-640.webp) type("image/webp"))}
+  [data-scene=cook].in-range .reaction{background-image:image-set(url(fast/noodles-640.avif) type("image/avif"),url(fast/noodles-640.webp) type("image/webp"))}
+  [data-scene=serve].in-range .reaction{background-image:image-set(url(fast/serve-640.avif) type("image/avif"),url(fast/serve-640.webp) type("image/webp"))}
 }

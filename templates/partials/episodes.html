@@ -1,8 +1,9 @@
+{% load photos %}
 <section id="benefits" class="wrap stories">
   <h2>Как работает Падача</h2>
   <div class="episodes" aria-label="Сюжеты о возможностях" role="group"></div>
   <div class="scene" aria-live="polite">
-    <img id="actors" width="1536" height="1024" alt="">
+    {% picture 'rush' image_id='actors' css='' %}
     <div class="proof">
       <div class="dialogue"><p></p><p></p></div>
       <p class="explanation"></p>

@@ -6,7 +6,15 @@ function showMotion() {
 }
 loop.onplay = loop.onpause = showMotion;
 motion.onclick = () => loop.paused ? loop.play().catch(showMotion) : loop.pause();
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) loop.play().catch(showMotion);
+const autoMotion = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+let userControlled = false;
+motion.addEventListener('click', () => { userControlled = true; });
+if (autoMotion) {
+  // Give the poster and typography priority over the first video segment.
+  window.addEventListener('load', () => {
+    if (!userControlled && !film.open && loop.getBoundingClientRect().bottom > 0) loop.play().catch(showMotion);
+  }, {once:true});
+}
 
 const film = document.querySelector('#film');
 const movie = film.querySelector('video');
@@ -41,6 +49,9 @@ const episodes = [
     'В финансовом отчёте можно сравнить доходы и расходы за выбранный период.']
 ];
 const buttons = document.querySelector('.episodes');
+const actors = document.querySelector('#actors');
+const frames = actors.closest('picture').querySelectorAll('source');
+let currentPhoto = 'rush';
 const screenLink = document.querySelector('.proof a');
 episodes.forEach(([label, question, reply, photo, src, copy]) => {
   const button = document.createElement('button');
@@ -48,7 +59,11 @@ episodes.forEach(([label, question, reply, photo, src, copy]) => {
   buttons.append(button);
   button.onclick = () => {
     for (const item of buttons.children) item.setAttribute('aria-pressed', String(item === button));
-    document.querySelector('#actors').src = '/yatta/' + photo + '.webp';
+    if (photo !== currentPhoto) {
+      for (const source of frames) source.srcset = source.srcset.replace('/' + currentPhoto + '-', '/' + photo + '-');
+      actors.src = actors.src.replace('/' + currentPhoto + '-', '/' + photo + '-');
+      currentPhoto = photo;
+    }
     document.querySelector('.dialogue p').textContent = '— ' + question;
     document.querySelector('.dialogue p + p').textContent = '— ' + reply;
     document.querySelector('.explanation').textContent = copy;
@@ -61,5 +76,29 @@ buttons.firstChild.click();
 document.querySelector('#order-story-title').textContent = 'Закажите рамен';
 document.querySelector('.order-demo-intro p').textContent =
   'Ваша смена в YATTA! RAMEN. Соберите заказ № 17, приготовьте его и примите оплату. Деньги не списываются, курьер не вызывается.';
-document.querySelector('.station-photo').insertAdjacentHTML('beforebegin',
-  '<div class="reaction" aria-hidden="true"><img src="/yatta/serve.jpg" alt=""><img src="/yatta/cat.jpg" alt=""></div>');
+const demo = document.querySelector('#service-demo');
+const reaction = document.createElement('div');
+reaction.className = 'reaction';
+reaction.setAttribute('aria-hidden', 'true');
+demo.querySelector('.station-photo').before(reaction);
+
+function loadScene() {
+  demo.classList.add('in-range');
+  for (const filename of ['serve-640.webp', 'cat-320.webp']) {
+    const image = new Image();
+    image.src = '/yatta/fast/' + filename;
+    image.alt = '';
+    image.fetchPriority = 'low';
+    reaction.append(image);
+  }
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadScene();
+  }, {rootMargin:'400px'});
+  observer.observe(demo);
+} else {
+  loadScene();
+}
