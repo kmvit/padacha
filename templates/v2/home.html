@@ -1,0 +1,36 @@
+{% extends "v2/base.html" %}
+{% block main %}
+<main>
+{% include "partials/poster.html" %}
+<section class="wrap banding"><h2>Что у вас за заведение?</h2>
+<div class="venues">{% for f in formats %}<a href="/{{ f.0 }}/"><img src="/yatta/thumb/{{ f.2 }}.webp" width="480" height="320" alt="" loading="lazy">{{ f.1 }}</a>{% endfor %}</div></section>
+{% include "partials/episodes.html" %}
+<div class="wrap"><a class="tool-promo" href="/tools/"><span>Бесплатные инструменты</span> Техкарта, фудкост, оплата смен и план продаж <b>↗</b></a></div>
+{% include "partials/order_demo.html" %}
+<script defer src="/yatta/story.js?v=3"></script>
+<script defer src="/home-order.js?v=release1"></script>
+<section class="wrap banding" id="pricing"><h2>Стойка или зал?</h2>
+{% include "v2/plans.html" %}
+<a class="under" href="/tarify/">Сравнить тарифы и подобрать свой →</a></section>
+<div id="demo">{% include "partials/screens.html" %}
+<div class="wrap"><a class="button" href="/demo/">Открыть демо по ролям ↗</a></div></div>
+<section class="wrap banding"><h2>Что входит в подписку</h2>
+<div class="reasons"><p><b>Сколько нужно экранов</b>Платите за заведение. Подключайте сотрудников и устройства без доплаты.</p>
+<p><b>Запуск на ваших устройствах</b>Откройте Падачу в браузере или установите приложение на планшет Android.</p>
+<p><b>Перенос меню и обучение</b>Поможем настроить рабочие места и проведём первый заказ вместе с командой.</p></div></section>
+<section class="wrap field-note">
+  <img loading="lazy" width="240" height="240" src="/yatta/cat.jpg" alt="">
+  <div><h2>Где работает Падача</h2>
+  <p>Падачей каждый день пользуются в кафе «Хумухумунукунукуапуа». Сценарий работы можно пройти самостоятельно в демо кофейни «Компас».</p>
+  <a class="under" href="/demo/">Зайти как гость или владелец →</a></div>
+</section>
+{% include "partials/launch.html" %}
+<section class="wrap banding latest">
+<div class="journal-head"><h2>Свежее в журнале</h2><a href="/blog/" class="under">Все статьи →</a></div>
+<div class="reasons">{% for a in latest %}<a href="{{ a.get_absolute_url }}"><img class="shot" width="756" height="500" loading="lazy" src="/yatta/{{ a.photo }}.webp" alt=""><small>{{ a.topics.0 }} · {{ a.minutes }} мин</small><h3>{{ a.heading_line }}</h3></a>{% endfor %}</div>
+</section>
+{% include "partials/questions.html" %}
+<section id="call" class="contact"><div class="wrap contact-grid"><div><img class="shot" src="/yatta/welcome.webp" loading="lazy" alt="Повара встречают гостей"><h2>Расскажите о вашем заведении</h2><p>Свяжемся в течение рабочего дня и покажем Падачу на примере вашего меню.</p>{% include "partials/site_contacts.html" %}</div>
+{% include "partials/lead_form.html" %}</div></section>
+</main>
+{% endblock %}

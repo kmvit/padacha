@@ -1,0 +1,7 @@
+{% extends "v2/base.html" %}
+{% block main %}<main class="wrap banding spread">
+<div><h1>О Падаче</h1><p>Мы делаем систему для заведений, где важна каждая смена. Гость выбирает блюдо, кухня видит заказ, а владелец знает, сколько продали и что пора закупить.</p>
+<p>Наши повара из вымышленной лапшичной YATTA! RAMEN показывают, как это устроено. Примерить систему на своё заведение можно вместе с командой Падачи.</p>
+<a class="under" href="/help/">Как начать →</a>
+<h2 id="contacts">Контакты</h2><p>{{ COMPANY.name }} · ИНН {{ COMPANY.inn }}</p>{% include "partials/site_contacts.html" %}</div>
+<img class="shot" src="/yatta/welcome.webp" alt="Повара YATTA! RAMEN"></main>{% endblock %}

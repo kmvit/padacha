@@ -1,0 +1,40 @@
+{% extends "v2/base.html" %}
+{% block main %}
+<main class="wrap banding">
+<h1>{{ title }}</h1>
+<div class="chooser">
+<label>Как принимаете заказы?
+<select id="service">
+<option value="">Выберите способ обслуживания</option>
+<option value="counter">У стойки, выдаём по номеру</option>
+<option value="hall">Официанты ведут столы</option>
+<option value="delivery">Только доставка и самовывоз</option>
+<option value="mixed">И стойка, и официанты</option>
+</select></label>
+<output for="service" id="advice">Учитывайте, кто ведёт заказ. Столики для гостей могут быть на обоих тарифах.</output>
+</div>
+{% include "v2/plans.html" %}
+<section class="banding"><h2>Что входит</h2>
+<table class="matrix">
+<thead><tr><th>Возможность</th><th>Стойка</th><th>Зал</th></tr></thead>
+<tbody>
+<tr><th>QR-меню, онлайн-заказ</th><td>Да</td><td>Да</td></tr>
+<tr><th>Онлайн-оплата</th><td>Да</td><td>Да</td></tr>
+<tr><th>Самовывоз</th><td>Да</td><td>Да</td></tr>
+<tr><th>Приём заказов на доставку</th><td>Да</td><td>Да</td></tr>
+<tr><th>Работа с заказом</th><td>Выдача по номеру</td><td>Счёт стола</td></tr>
+<tr><th>Отдельные экраны кухни и бара</th><td>Нет</td><td>Да</td></tr>
+<tr><th>Официант, дозаказ, разделение счёта</th><td>Нет</td><td>Да</td></tr>
+<tr><th>Склад, техкарты и себестоимость</th><td>Да</td><td>Да</td></tr>
+<tr><th>Смены, зарплаты, финансы и бонусы</th><td>Да</td><td>Да</td></tr>
+<tr><th>Сотрудники и устройства</th><td>Без лимита</td><td>Без лимита</td></tr>
+</tbody></table>
+<p>Для онлайн-оплаты подключите платёжный сервис. Вызов курьера через Яндекс Доставку требует ключей сервиса и онлайн-оплаты. Перед вызовом сотрудник видит стоимость поездки.</p>
+<a class="under" href="/delivery/">Как работает доставка →</a>
+</section>
+<div class="spread"><img class="shot" src="/yatta/pay.webp" alt="Повар сверяет длинный чек"><div><h2>До подключения</h2>
+<p>Можно использовать свои планшеты и телефоны. Для фискального чека нужна касса заведения. Уточните совместимость модели и условия онлайн-оплаты.</p>
+<p>Дополнительно можно купить 100 генераций в фотостудии за 2 000 ₽. Срок действия пакета не ограничен.</p>
+<a class="under" href="/oplata/">Кассы и оплата →</a> <a class="under" href="/help/">Вопросы о запуске →</a></div></div>
+</main>
+{% endblock %}

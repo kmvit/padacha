@@ -1,0 +1,12 @@
+{% extends "pages/home_shift.html" %}
+{% block head %}
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/home-shift.css?v=42">
+<link rel="stylesheet" href="/home-order.css?v=10">
+<link rel="stylesheet" href="/yatta/style.css?v=5">
+<script defer src="/yatta/story.js?v=3"></script>
+<script defer src="/yatta/shift.js?v=2"></script>
+<script defer src="/home-order.js?v=yatta"></script>
+{% endblock %}
+{% block opening %}
+{% include "partials/poster.html" %}{% include "partials/episodes.html" %}{% endblock %}

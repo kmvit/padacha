@@ -20,20 +20,10 @@ from .models import ARTICLES, LEAD_FORM, Page
 ORG = {"@type": "Organization", "name": "Падача", "url": f"{settings.SITE_URL}/"}
 
 
-@require_safe
-def android(request):
+def android_context():
     version = "1.0.5"
     apk = f"downloads/padacha-{version}.apk"
-    return render(request, "pages/android.html", {
-        "meta": {
-            "title": "Скачать Падачу для Android — приложение для кафе",
-            "description": "Установите Падачу на планшет для работы в зале, на стойке, кухне или в баре.",
-            "path": request.path,
-        },
-        "version": version,
-        "apk": "/" + apk,
-        "size": (settings.SITE_ROOT / apk).stat().st_size,
-    })
+    return {"version": version, "apk": "/" + apk, "size": (settings.SITE_ROOT / apk).stat().st_size}
 
 
 def page_meta(page: Page, **extra) -> dict:
@@ -62,6 +52,11 @@ def visible(page: Page, request) -> bool:
 
 @require_safe
 def page_view(request, path: str = ""):
+    from .preview import INDEX, storefront
+
+    if path.rstrip('/') in INDEX or path.startswith('tools/') or (
+            not path and not (settings.DEBUG and request.GET.get("design"))):
+        return storefront(request, path)
     page = Page.objects.filter(path=f"/{path}").first()
     if not page or not visible(page, request):
         raise Http404
@@ -73,6 +68,7 @@ def page_view(request, path: str = ""):
         choice = request.GET.get("design") if settings.DEBUG else None
         if choice != "current":
             designs = {
+                "yatta": "pages/home_yatta.html",
                 "order": "pages/home_order.html",
                 "calm": "pages/home_calm.html",
                 "journal": "pages/home_journal.html",
@@ -152,7 +148,11 @@ def article_jsonld(a: Article, questions) -> str:
 
 @require_safe
 def article_view(request, slug: str):
+    from .preview import storefront
+
     article = get_object_or_404(Article, slug=slug)
+    if article.is_live:
+        return storefront(request, f'blog/{slug}/')
     if not article.is_live and not request.user.is_staff:
         raise Http404
     questions, related = list(article.questions.all()), list(article.related.all())
@@ -173,6 +173,12 @@ def sitemap(request):
     if articles:  # список статей меняется вместе с новой статьей
         newest = max(a.lastmod for a in articles)
         pages = [(p, max(m, newest) if p == "/blog/" else m, f, pr) for p, m, f, pr in pages]
+    from .preview import INDEX, TOOLS
+    known = set(Page.objects.values_list('path', flat=True))
+    for name in [*INDEX, *(f'tools/{code}' for code in TOOLS)]:
+        path = f'/{name}/'
+        if path not in known and name != 'android/privacy':
+            pages.append((path, None, "monthly", 0.8))
     pages.sort(key=lambda row: (-row[3], row[0] != "/", row[0]))
     rows = pages + [(a.get_absolute_url(), a.lastmod, "monthly", 0.8) for a in articles]
     xml = render_to_string("sitemap.xml", {"rows": rows, "SITE_URL": settings.SITE_URL})
@@ -193,7 +199,7 @@ def site_file(request, path: str):
     На сервере их отдаёт nginx, сюда такие запросы не доходят."""
     if any(part.startswith(".") for part in Path(path).parts):
         raise Http404
-    if path in ("hero-order/order.mp4", "hero-order/hall.mp4"):
+    if path in ("hero-order/order.mp4", "hero-order/hall.mp4", "yatta/film.mp4", "yatta/loop.mp4"):
         return serve_hero_video(request, path)
     return serve(request, path, document_root=settings.SITE_ROOT)
 

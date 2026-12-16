@@ -1,0 +1,27 @@
+{% extends "v2/base.html" %}
+{% block main %}
+<main class="wrap banding journal">
+<div class="journal-head"><div><h1>За стойкой</h1><p>Журнал Падачи для тех, кто открывает заведение и управляет им.</p></div>
+<a class="under" href="/tools/">Калькуляторы и шаблоны →</a></div>
+<form role="search" class="filters">
+<input type="search" name="q" value="{{ query }}" placeholder="Найти статью" aria-label="Поиск по журналу" maxlength="250">
+<select name="topic" aria-label="Рубрика"><option value="">Все рубрики</option>
+{% for t in topics %}<option {% if t == topic %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+<button class="button">Найти</button>
+{% if query or topic %}<a href="/blog/">Сбросить</a>{% endif %}</form>
+{% if not query and not topic and posts.number == 1 %}
+<nav class="picks" aria-label="Подборки">Подборки <a href="?topic=Открытие">Первое заведение</a><a href="?topic=Сравнения">Выбор системы</a><a href="?topic=Деньги">Экономика кафе</a></nav>
+{% endif %}
+<div class="posts">
+{% for a in posts %}
+<a class="post" href="{{ a.get_absolute_url }}">
+<img class="shot" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" src="/yatta/{{ a.photo }}.webp" alt="">
+<div><small>{{ a.topics.0 }} · {{ a.minutes }} мин · {{ a.published_at|date:"d.m.Y" }}</small><h2>{{ a.heading_line }}</h2><p>{{ a.card|default:a.description|truncatechars:170 }}</p></div>
+</a>
+{% empty %}<p>Статей не нашлось. Попробуйте другое слово или выберите все рубрики.</p>{% endfor %}
+</div>
+{% if posts %}<nav class="pages" aria-label="Страницы журнала">
+{% for n in posts.paginator.page_range %}<a {% if posts.number == n %}aria-current="page"{% endif %} href="?q={{ query|urlencode }}&amp;topic={{ topic|urlencode }}&amp;page={{ n }}">{{ n }}</a>{% endfor %}
+<span>Всего {{ posts.paginator.count }}</span></nav>{% endif %}
+</main>
+{% endblock %}

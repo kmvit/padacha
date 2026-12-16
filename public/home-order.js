@@ -3,20 +3,22 @@
   if (!demo) return;
 
   // Цены, нормы на одну порцию и начальные остатки для демонстрации.
-  const ingredients = {
+  const customMenu = document.getElementById('demo-menu');
+  const menuConfig = customMenu ? JSON.parse(customMenu.textContent) : {};
+  const ingredients = menuConfig.ingredients || {
     rice: ['Рис', 'г', 3000], crab: ['Краб', 'г', 1500],
     eggs: ['Яйца', 'шт.', 60], bread: ['Хлеб', 'г', 2400],
     coffee: ['Кофе в зёрнах', 'г', 1000], milk: ['Молоко', 'мл', 5000]
   };
-  const dishes = [
+  const dishes = menuConfig.dishes || [
     {name:'Боул с крабом', photo:'bowl-crab', price:590, station:'Кухня', recipe:{rice:65, crab:60}},
     {name:'Завтрак дня', photo:'breakfast', price:390, station:'Кухня', recipe:{eggs:2, bread:60}},
     {name:'Капучино', photo:'cappuccino', price:220, station:'Бар', recipe:{coffee:18, milk:150}},
     {name:'Эспрессо', photo:'espresso', price:150, station:'Бар', recipe:{coffee:18}}
   ];
-  const initialOrder = () => ({counts:[1, 0, 1, 0], sent:false, served:false, paid:false, ready:new Set()});
-  const orders = {counter:initialOrder(), hall:initialOrder()};
-  let mode = 'counter';
+  const initialOrder = () => ({counts:[1, 0, 1, 0], sent:false, served:false, courier:false, paid:false, ready:new Set()});
+  const orders = {counter:initialOrder(), hall:initialOrder(), delivery:initialOrder()};
+  let mode = menuConfig.mode || 'counter';
   const byId = id => document.getElementById(id);
   const modes = document.querySelector('.service-modes');
   const menu = byId('service-menu');
@@ -74,6 +76,8 @@
   function render(effect, changedStation) {
     const order = orders[mode];
     const hall = mode === 'hall';
+    const delivery = mode === 'delivery';
+    const complete = delivery ? order.served : order.paid;
     const stations = new Map();
     const used = {};
     let total = 0;
@@ -95,25 +99,26 @@
         used[id] = (used[id] || 0) + amount * count;
       }
     });
-    byId('guest-location').textContent = hall ? 'В зале · Стол 7' : 'У стойки · Заказ № 17';
-    byId('ticket-location').textContent = hall ? 'Команда зала · Стол 7' : 'Бариста · Заказ № 17';
-    byId('service-role').textContent = order.served ? 'Касса' : (hall ? 'Кухня и бар' : 'Экран стойки');
+    byId('guest-location').textContent = delivery ? 'Доставка · Учебная улица, 1' : hall ? 'В зале · Стол 7' : 'У стойки · Заказ № 17';
+    byId('ticket-location').textContent = delivery ? 'Доставка · Заказ № 17' : hall ? 'Команда зала · Стол 7' : 'Бариста · Заказ № 17';
+    byId('service-role').textContent = delivery ? (order.served ? 'В пути' : 'Доставка') : order.served ? 'Касса' : (hall ? 'Кухня и бар' : 'Экран стойки');
     ticket.hidden = order.served;
     byId('order-terminal').hidden = !order.served;
-    byId('terminal-reference').textContent = hall ? 'Стол 7 · Заказ № 17' : 'Стойка · Заказ № 17';
+    byId('terminal-reference').textContent = delivery ? 'Передано курьеру · Заказ № 17' : hall ? 'Стол 7 · Заказ № 17' : 'Стойка · Заказ № 17';
     byId('terminal-total').textContent = money(total);
     byId('terminal-state').textContent = order.paid ? '✓ Оплата прошла' : 'Ожидает оплаты';
     byId('terminal-slip').hidden = !order.paid;
     byId('terminal-receipt-total').textContent = money(total);
     byId('order-sum').textContent = money(total);
-    send.hidden = order.sent && !order.paid;
+    send.hidden = order.sent && !complete;
     send.disabled = !total;
-    send.textContent = order.paid ? 'Повторить демо' : 'Передать заказ';
+    send.textContent = complete ? (menuConfig.repeat || 'Повторить демо') : delivery ? 'Оплатить в демо' : 'Передать заказ';
     pay.hidden = !order.served || order.paid;
     pay.textContent = 'Оплатить ' + money(total);
     ticket.replaceChildren();
     if (!order.sent) {
-      ticket.textContent = hall ? 'После заказа еда появится у повара, напитки — у бармена.'
+      ticket.textContent = delivery ? 'После онлайн-оплаты заказ появится на стойке. В этом примере доставка бесплатная.'
+        : hall ? 'После заказа еда появится у повара, напитки — у бармена.'
         : 'Когда гость закажет, бариста увидит еду и напитки в одном чеке.';
     } else {
       for (const [station, lines] of stations) {
@@ -168,6 +173,7 @@
         }
       }
     }
+    const labels = delivery ? ['Меню', 'Готовим', 'Курьер', 'В пути'] : ['Меню', 'Готовим', 'Выдача', 'Оплата'];
     const step = order.served ? 3 : allReady ? 2 : order.sent ? 1 : 0;
     demo.dataset.mode = mode;
     demo.classList.toggle('order-transmitting', effect === 'send');
@@ -175,6 +181,7 @@
     demo.classList.toggle('order-paid', order.paid);
     demo.classList.toggle('payment-arrived', effect === 'pay');
     demo.querySelectorAll('.order-progress li').forEach((item, index) => {
+      item.textContent = labels[index];
       item.classList.toggle('reached', index <= step);
       if (index === step) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
@@ -185,12 +192,27 @@
       : order.sent ? 'Заказ принят. Готовим для вас.' : '';
     finish.hidden = !allReady || order.served;
     finish.textContent = hall ? 'Подать на стол' : 'Выдать заказ';
+    if (delivery && order.sent) {
+      const status = order.served ? 'Заказ в пути.' : order.courier ? 'Курьер прибыл за заказом.'
+        : allReady ? 'Заказ собран. Можно вызвать курьера.' : 'Готовим заказ.';
+      byId('guest-message').textContent = 'Оплачено онлайн ' + money(total) + '. ' + status;
+      finish.textContent = order.courier ? 'Передать курьеру' : 'Вызвать курьера в демо';
+    }
+    if (customMenu) {
+      demo.dataset.scene = complete ? 'done' : allReady ? 'serve' : order.ready.size ? 'cook' : order.sent ? 'sent' : 'menu';
+    }
     showStock(order, used);
     modes.querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(mode === button.dataset.mode));
     });
   }
 
+  document.querySelectorAll('[data-start]').forEach(link => {
+    link.addEventListener('click', () => {
+      mode = link.dataset.start;
+      render();
+    });
+  });
   modes.addEventListener('click', event => {
     const button = event.target.closest('[data-mode]');
     if (!button) return;
@@ -198,21 +220,28 @@
     render();
   });
   send.addEventListener('click', () => {
-    if (orders[mode].paid) {
+    if (orders[mode].sent) {
       orders[mode] = initialOrder();
       ledger.open = false;
       render();
       controls[0].plus.focus();
     } else {
       orders[mode].sent = true;
+      orders[mode].paid = mode === 'delivery';
       render('send');
       ticket.querySelector('button').focus();
     }
   });
   finish.addEventListener('click', () => {
+    if (mode === 'delivery' && !orders[mode].courier) {
+      orders[mode].courier = true;
+      render();
+      return;
+    }
     orders[mode].served = true;
     render();
-    pay.focus();
+    if (mode === 'delivery') byId('order-terminal').focus();
+    else pay.focus();
   });
   pay.addEventListener('click', () => {
     orders[mode].paid = true;

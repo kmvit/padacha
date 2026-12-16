@@ -1,0 +1,45 @@
+  <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
+    <h2 id="workflow-title">Как выглядит Падача</h2>
+    <div class="system-preview">
+      <div class="preview-grid">
+        <div class="workflow-picker" hidden>
+          <button type="button" data-stage-offset="-1" aria-label="Предыдущий экран"><span aria-hidden="true">←</span></button>
+          <div class="workflow-select"><select aria-label="Рабочий экран"></select></div>
+          <button type="button" data-stage-offset="1" aria-label="Следующий экран"><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-group" role="group" aria-labelledby="workflow-service">
+            <h3 id="workflow-service">Обслуживание</h3>
+            <div class="workflow-options">
+              <button type="button" class="workflow-step" data-stage="/counter.webp" data-description="Бариста принимает заказы, отмечает оплату и выдаёт их по номеру." aria-pressed="true">Стойка</button>
+              <button type="button" class="workflow-step" data-stage="/compose-waiter.webp" data-description="Официант ведёт заказ по столу и видит сумму по каждому гостю." aria-pressed="false">Официант</button>
+              <button type="button" class="workflow-step" data-stage="/kitchen.webp" data-description="Повар видит очередь блюд и отмечает готовность каждой позиции." aria-pressed="false">Кухня</button>
+              <button type="button" class="workflow-step" data-stage="/screens/bar.webp?v=2" data-description="Бармен видит очередь напитков, пожелания к заказу и время приготовления." aria-pressed="false">Бар</button>
+              <button type="button" class="workflow-step" data-stage="/menu-list.webp" data-description="Гость открывает меню по ссылке или QR-коду, выбирает блюда, порции и добавки." aria-pressed="false">Меню гостя</button>
+            </div>
+          </div>
+          <div class="workflow-group" role="group" aria-labelledby="workflow-management">
+            <h3 id="workflow-management">Кабинет владельца</h3>
+            <div class="workflow-options">
+              <button type="button" class="workflow-step" data-stage="/screens/owner.webp" data-description="На сводке видны выручка, средний чек, способы оплаты и товары, которые заканчиваются." aria-pressed="false">Сводка</button>
+              <button type="button" class="workflow-step" data-stage="/screens/orders.webp" data-description="В журнале видны заказы, оплаты и возвраты за выбранный день." aria-pressed="false">Заказы и платежи</button>
+              <button type="button" class="workflow-step" data-stage="/screens/catalog.webp" data-description="В каталоге управляют категориями, карточками блюд, порциями, опциями и стоп-листом." aria-pressed="false">Каталог</button>
+              <button type="button" class="workflow-step" data-stage="/stock.webp" data-description="На складе ведут остатки, приходы, списания и техкарты." aria-pressed="false">Склад</button>
+              <button type="button" class="workflow-step" data-stage="/screens/shifts.webp" data-description="Команда видит график, а владелец ведёт смены и начисления." aria-pressed="false">Смены</button>
+              <button type="button" class="workflow-step" data-stage="/screens/finance.webp" data-description="В финансовом отчёте видны выручка, себестоимость, зарплата, расходы и прибыль." aria-pressed="false">Финансы</button>
+              <button type="button" class="workflow-step" data-stage="/screens/loyalty.webp" data-description="Владелец задаёт правила начисления и списания бонусов и ведёт базу гостей." aria-pressed="false">Бонусы</button>
+              <button type="button" class="workflow-step" data-stage="/screens/settings.webp" data-description="В настройках управляют заведением, оплатой, оформлением и доступом сотрудников." aria-pressed="false">Настройки</button>
+            </div>
+          </div>
+        </div>
+        <figure class="screen">
+          <div class="screen-top" id="stage-label" aria-live="polite">Стойка</div>
+          <a class="screen-image-link" id="stage-link" href="/counter.webp" target="_blank" rel="noreferrer">
+            <img id="stage-image" src="/counter.webp" width="2000" height="1288" alt="Открыть в полном размере: Стойка" loading="lazy">
+            <span class="screen-enlarge" aria-hidden="true">Открыть крупнее ↗</span>
+          </a>
+          <figcaption id="stage-description">Бариста принимает заказы, отмечает оплату и выдаёт их по номеру.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>

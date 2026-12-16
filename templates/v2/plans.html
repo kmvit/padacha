@@ -1,0 +1,6 @@
+<div class="pricing-grid">{% for code, name, price, info, photo in plans %}
+<article class="plan {% if code == 'hall' %}plan-hall{% endif %}"><h3>{{ name }}</h3>
+<div class="amount">{{ price }}<span> ₽ / месяц</span></div><p>{{ info }}</p>
+<a class="button" href="{% if key %}/?venue={{ code }}{% endif %}#call" data-venue="{{ code }}">Обсудить тариф «{{ name }}» ↗</a></article>
+{% endfor %}</div>
+<p class="pricing-note">За одно заведение при помесячной оплате. Перенос меню, настройка и обучение включены.</p>

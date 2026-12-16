@@ -1,0 +1,15 @@
+{% extends "v2/base.html" %}
+{% block main %}<main>
+<div class="wrap banding spread"><div><h1>Помощь и запуск</h1><p>Переходите с другой системы? Подготовьте меню с ценами, фотографии, список сотрудников и модель кассы. Для переноса бонусов понадобится файл с гостями и остатками.</p>
+<a class="button" href="#call">Задать вопрос</a></div>
+<img class="shot" src="/yatta/welcome.webp" alt=""></div>
+{% include "partials/launch.html" %}
+<section class="wrap banding"><h2>База знаний</h2>
+<div class="reasons">
+<div><b>До открытия</b><a href="/menu/">Собрать меню</a><a href="/oplata/">Подключить кассу</a><a href="/android/">Установить Android</a></div>
+<div><b>Во время смены</b><a href="/qr-menu/">Принять заказ по QR</a><a href="/ekran-kuhni/">Организовать выдачу</a><a href="/delivery/">Вызвать курьера</a></div>
+<div><b>После смены</b><a href="/sklad/">Сверить остатки</a><a href="/personal/">Проверить начисления</a><a href="/finance/">Посмотреть прибыль</a></div>
+</div></section>
+{% include "partials/questions.html" %}
+<div class="wrap banding" id="call"><h2>Связаться с командой</h2><p>Для работы нужен интернет. Перед запуском проверьте связь в зале и на кухне. При переходе из Падачи по запросу выгрузим меню, продажи, склад и историю смен в таблицы.</p>{% include "partials/site_contacts.html" %}<a class="under" href="/#call">Оставить заявку →</a></div>
+</main>{% endblock %}

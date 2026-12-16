@@ -1,0 +1,13 @@
+{% extends "v2/base.html" %}
+{% block main %}<main>
+<div class="wrap banding spread"><div><h1>Падача в деле</h1>
+<p>Соберите заказ в лапшичной и пройдите путь от меню до выдачи. Деньги не списываются.</p>
+<a class="button" href="/#hero-order">Заказать рамен</a>
+<p>Или откройте живое демо кофейни «Компас».</p>
+<a class="under" href="https://demo.padacha.ru/reels" target="_blank" rel="noopener">Я гость ↗</a>
+<a class="under" href="https://demo.padacha.ru/login?demo=owner" target="_blank" rel="noopener">Я владелец ↗</a></div>
+<img class="shot" src="/yatta/rush.webp" alt="Выдача заказов"></div>
+{% include "partials/screens.html" %}
+<section class="dayflow wrap"><div class="video-feature"><div><h2>Как проходит смена</h2><p>Проследите путь заказа от гостя до кухни, кассы и отчёта.</p></div>
+<video controls playsinline preload="none" poster="/promo-poster.jpg" aria-label="Видео о работе Падачи" src="/promo.mp4"></video></div></section>
+</main>{% endblock %}

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block head %}
 {% include "partials/brand_head.html" %}
-<link rel="stylesheet" href="/home-shift.css?v=41">
-<link rel="stylesheet" href="/home-order.css?v=9">
-<script src="/home-order.js?v=9" defer></script>
+<link rel="stylesheet" href="/home-shift.css?v=42">
+<link rel="stylesheet" href="/home-order.css?v=10">
+<script src="/home-order.js?v=10" defer></script>
 <!-- Yandex.Metrika: общий счётчик сайта -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={{ METRIKA }}','ym');ym({{ METRIKA }},'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script>
 {% if meta.jsonld %}<script type="application/ld+json">{{ meta.jsonld|safe }}</script>{% endif %}
@@ -13,43 +13,34 @@
 {% if preview %}<div class="concept-bar"><span>{% block concept_name %}Выбранный стиль / В ритме смены.{% endblock %}</span><nav aria-label="Сравнить дизайн"><a href="/?design=order">За столиком ↗</a><a href="/?design=calm">01 · Светлый вариант ↗</a><a href="/?design=journal">03 · Журнальный ↗</a><a href="/?design=current">Прежний дизайн ↗</a></nav></div>{% endif %}
 <header class="header wrap">
   <a class="brand" href="/" aria-label="Падача — главная">падача<span class="brand-symbol" aria-hidden="true">✳</span></a>
-  <nav aria-label="Главное меню"><a href="#benefits">Возможности</a><a href="#guest-menu">Меню</a><a href="#pricing">Тарифы</a><a href="/blog/">Блог</a></nav>
-  <a class="nav-cta" href="#demo">Открыть демо <span aria-hidden="true">↗</span></a>
+  <nav aria-label="Главное меню"><a href="#benefits">Возможности</a><a href="#delivery">Доставка</a><a href="#pricing">Тарифы</a><a href="/blog/">Блог</a></nav>
+  <a class="nav-cta" href="#call">Подключить <span aria-hidden="true">↗</span></a>
 </header>
 <main id="main">
   {% block opening %}<section class="hero" aria-labelledby="hero-title">
     <div class="hero-overview wrap">
       <div class="hero-heading">
-        <h1 id="hero-title">Управляйте кафе <span>с любого устройства</span></h1>
-        <p>Падача работает в браузере на телефоне, планшете и компьютере.</p>
-        <p class="hero-offer">Одна подписка на заведение.<br>Дополнительные экраны без доплаты.</p>
+        <h1 id="hero-title">Управляйте кафе и доставкой</h1>
+        <p>Заказы у стойки, в зале и на вынос, онлайн-меню, касса и склад в одной системе.</p>
+        <div class="hero-actions">
+          <a class="button" href="#hero-order" data-start="counter">Попробовать заказ <span aria-hidden="true">↓</span></a>
+          <a class="hero-price" href="#pricing">От 3 990 ₽ в месяц</a>
+        </div>
+        <p class="hero-offer">Одна подписка на кафе. Экраны без доплаты.</p>
       </div>
-      <a class="mobile-order-preview" href="#hero-order">
-        <span><small>Интерактивное демо</small><strong>Попробовать заказ</strong></span>
+      <a class="delivery-preview" href="#hero-order" data-start="delivery">
+        <img src="/delivery-courier.webp" width="1200" height="800" fetchpriority="high" alt="">
+        <span><small>Интерактивное демо</small>Заказ на доставку</span>
         <span class="preview-arrow" aria-hidden="true">↓</span>
       </a>
-      <ul class="hero-benefits" id="benefits" aria-label="Возможности Падачи">
-        <li>
-          <h2><a href="#order-channels">Онлайн-меню, заказы и оплата <span aria-hidden="true">↓</span></a></h2>
-          <p>Меню по ссылке или QR-коду. Заказы с телефона, у стойки и у официанта. Оплата онлайн или на месте. <a href="#menu-catalog">Каталог с порциями и опциями</a>.</p>
-        </li>
-        <li>
-          <h2><a href="#delivery">Доставка и самовывоз <span aria-hidden="true">↓</span></a></h2>
-          <p>Принимайте заказы через меню кафе с онлайн-оплатой. Выдавайте их у стойки или вызывайте курьера через Яндекс Доставку.</p>
-        </li>
-        <li>
-          <h2><a href="#hero-order">Касса, официанты, кухня и бар <span aria-hidden="true">↓</span></a></h2>
-          <p>Команда видит, что готовится и что уже можно выдать. В «Зале» у кухни и бара свои экраны.</p>
-        </li>
-        <li>
-          <h2><a href="#inventory">Склад, смены и прибыль <span aria-hidden="true">↓</span></a></h2>
-          <p>Техкарты, приход по фото чека и список закупок по остаткам. Смены, зарплата и отчёт о прибыли.</p>
-        </li>
-      </ul>
-      <div class="hero-actions">
-        <a class="button" href="#call">Обсудить подключение <span aria-hidden="true">↗</span></a>
-        <a class="hero-price" href="#pricing">От 3 990 ₽ в месяц</a>
-      </div>
+      <nav class="hero-benefits" id="benefits" aria-label="Возможности Падачи">
+        <a href="#delivery">Доставка и самовывоз</a>
+        <a href="#marking">«Честный знак» · в разработке</a>
+        <a href="#order-channels">Меню и заказы</a>
+        <a href="#system">Кассы и оплата</a>
+        <a href="#inventory">Склад и финансы</a>
+        <a href="/android/">Приложение Android</a>
+      </nav>
     </div>
   </section>
   {% endblock %}{% include "partials/order_demo.html" %}
@@ -67,7 +58,7 @@
         </li>
         <li>
           <h3>У официанта</h3>
-          <p>Официант принимает заказ за столом и добавляет блюда к счёту. Кухня и бар получают свои позиции.</p>
+          <p>Официант выбирает стол на схеме зала и записывает блюда по гостям. При дозаказе видно, что уже подали.</p>
         </li>
       </ul>
       <p class="order-channels-note">Все заказы и оплаты видны в одном журнале.</p>
@@ -89,7 +80,7 @@
       <section class="delivery" id="delivery" aria-labelledby="delivery-title">
         <div class="delivery-heading">
           <h3 id="delivery-title">Доставка и самовывоз</h3>
-          <p>Гость открывает онлайн-меню кафе, собирает корзину, выбирает доставку или самовывоз и оплачивает заказ онлайн.</p>
+          <p>Разместите ссылку на меню в соцсетях или на сайте кафе. Гость выбирает доставку или самовывоз и оплачивает заказ онлайн.</p>
         </div>
         <div class="delivery-modes">
           <article>
@@ -107,6 +98,7 @@
           <div><dt>Управление заказами</dt><dd>Оплаченные заказы появляются у сотрудников в разделе «Доставка и самовывоз». Кафе задаёт зону, график, цену доставки для гостя и минимальную сумму заказа.</dd></div>
           <div><dt>Интеграция с Яндекс Доставкой</dt><dd>Когда заказ готов, сотрудник видит стоимость доставки для кафе, подтверждает вызов курьера и отслеживает его статус. Для подключения нужны онлайн-оплата и ключи Яндекс Доставки.</dd></div>
         </dl>
+        <a class="button" href="#hero-order" data-start="delivery">Попробовать доставку в демо ↑</a>
       </section>
     </div>
   </section>
@@ -142,6 +134,16 @@
           <p>Гость нажимает «Оплатить онлайн» в своём заказе и переходит на страницу оплаты Т-Банка, Сбера или ЮKassa. Результат оплаты появляется в журнале.</p>
         </article>
       </div>
+      <div class="checkout-details">
+        <article>
+          <h3>Вместе или раздельно?</h3>
+          <p>Один гость уходит раньше? Официант выбирает его блюда и отправляет счёт на подключённую кассу. Остальные могут продолжить заказ. Если платит один человек, весь стол можно закрыть одним чеком.</p>
+        </article>
+        <article id="marking">
+          <h3>«Честный знак» на Эвоторе</h3>
+          <p><strong>В разработке.</strong> В тестовой версии кассир сканирует Data Matrix каждой упаковки камерой или сканером. Падача сверяет товар с заказом и предупреждает о повторном сканировании. Проверка разрешения на продажу и расчёт с маркировкой пока недоступны.</p>
+        </article>
+      </div>
       <div class="format-strip"><a href="/oplata/">Как подключаются кассы и онлайн-оплата <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
@@ -169,7 +171,7 @@
         <p>Для кофеен, пекарен и других точек, где гости заказывают у кассы и забирают заказ по номеру.</p>
         <div class="amount">3 990<span>₽ / месяц</span></div>
         <ul>
-          <li>Бариста принимает заказ на рабочем экране.</li>
+          <li>Бариста принимает заказ и отмечает готовность всего заказа одной кнопкой.</li>
           <li>Оплату принимают до или после приготовления. Готовый заказ выдают по номеру после расчёта.</li>
           <li>Владелец видит продажи и оплаты, ведёт склад и смены.</li>
         </ul>
@@ -181,7 +183,7 @@
         <p>Для кафе и небольших ресторанов, где официант принимает заказ и ведёт счёт стола.</p>
         <div class="amount">5 990<span>₽ / месяц</span></div>
         <ul>
-          <li>Официант записывает заказ и дозаказы по столу.</li>
+          <li>Официант выбирает стол на схеме зала, принимает дозаказы и рассчитывает гостей вместе или отдельно.</li>
           <li><a href="/ekran-kuhni/">Кухня и бар</a> видят свои позиции. Официант подаёт блюда и закрывает счёт.</li>
           <li>Владелец видит продажи и оплаты, ведёт склад и смены.</li>
         </ul>
@@ -192,52 +194,7 @@
     <p class="pricing-note">Цена за одно заведение в месяц. Подключение, перенос меню и обучение входят в подписку. Рабочие экраны без доплаты.</p>
     <div class="pricing-links"><a href="/android/">Скачать для Android</a><a href="/sravnenie/">Сравнить с другими системами</a><a href="/qr-menu/">В обоих форматах можно подключить QR-меню</a></div>
   </section>
-  <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
-    <h2 id="workflow-title">Как выглядит Падача</h2>
-    <div class="system-preview">
-      <div class="preview-grid">
-        <div class="workflow-picker" hidden>
-          <button type="button" data-stage-offset="-1" aria-label="Предыдущий экран"><span aria-hidden="true">←</span></button>
-          <div class="workflow-select"><select aria-label="Рабочий экран"></select></div>
-          <button type="button" data-stage-offset="1" aria-label="Следующий экран"><span aria-hidden="true">→</span></button>
-        </div>
-        <div class="workflow-steps">
-          <div class="workflow-group" role="group" aria-labelledby="workflow-service">
-            <h3 id="workflow-service">Обслуживание</h3>
-            <div class="workflow-options">
-              <button type="button" class="workflow-step" data-stage="/counter.webp" data-description="Бариста принимает заказы, отмечает оплату и выдаёт их по номеру." aria-pressed="true">Стойка</button>
-              <button type="button" class="workflow-step" data-stage="/compose-waiter.webp" data-description="Официант ведёт заказ по столу и видит сумму по каждому гостю." aria-pressed="false">Официант</button>
-              <button type="button" class="workflow-step" data-stage="/kitchen.webp" data-description="Повар видит очередь блюд и отмечает готовность каждой позиции." aria-pressed="false">Кухня</button>
-              <button type="button" class="workflow-step" data-stage="/screens/bar.webp?v=2" data-description="Бармен видит очередь напитков, пожелания к заказу и время приготовления." aria-pressed="false">Бар</button>
-              <button type="button" class="workflow-step" data-stage="/menu-list.webp" data-description="Гость открывает меню по ссылке или QR-коду, выбирает блюда, порции и добавки." aria-pressed="false">Меню гостя</button>
-            </div>
-          </div>
-          <div class="workflow-group" role="group" aria-labelledby="workflow-management">
-            <h3 id="workflow-management">Кабинет владельца</h3>
-            <div class="workflow-options">
-              <button type="button" class="workflow-step" data-stage="/screens/owner.webp" data-description="На сводке видны выручка, средний чек, способы оплаты и товары, которые заканчиваются." aria-pressed="false">Сводка</button>
-              <button type="button" class="workflow-step" data-stage="/screens/orders.webp" data-description="В журнале видны заказы, оплаты и возвраты за выбранный день." aria-pressed="false">Заказы и платежи</button>
-              <button type="button" class="workflow-step" data-stage="/screens/catalog.webp" data-description="В каталоге управляют категориями, карточками блюд, порциями, опциями и стоп-листом." aria-pressed="false">Каталог</button>
-              <button type="button" class="workflow-step" data-stage="/stock.webp" data-description="На складе ведут остатки, приходы, списания и техкарты." aria-pressed="false">Склад</button>
-              <button type="button" class="workflow-step" data-stage="/screens/shifts.webp" data-description="Команда видит график, а владелец ведёт смены и начисления." aria-pressed="false">Смены</button>
-              <button type="button" class="workflow-step" data-stage="/screens/finance.webp" data-description="В финансовом отчёте видны выручка, себестоимость, зарплата, расходы и прибыль." aria-pressed="false">Финансы</button>
-              <button type="button" class="workflow-step" data-stage="/screens/loyalty.webp" data-description="Владелец задаёт правила начисления и списания бонусов и ведёт базу гостей." aria-pressed="false">Бонусы</button>
-              <button type="button" class="workflow-step" data-stage="/screens/settings.webp" data-description="В настройках управляют заведением, оплатой, оформлением и доступом сотрудников." aria-pressed="false">Настройки</button>
-            </div>
-          </div>
-        </div>
-        <figure class="screen">
-          <div class="screen-top" id="stage-label" aria-live="polite">Стойка</div>
-          <a class="screen-image-link" id="stage-link" href="/counter.webp" target="_blank" rel="noreferrer">
-            <img id="stage-image" src="/counter.webp" width="2000" height="1288" alt="Открыть в полном размере: Стойка" loading="lazy">
-            <span class="screen-enlarge" aria-hidden="true">Открыть крупнее ↗</span>
-          </a>
-          <figcaption id="stage-description">Бариста принимает заказы, отмечает оплату и выдаёт их по номеру.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-  <section class="backoffice" id="backoffice" aria-labelledby="backoffice-title">
+{% include "partials/screens.html" %}  <section class="backoffice" id="backoffice" aria-labelledby="backoffice-title">
     <div class="wrap">
       <div class="backoffice-heading">
         <h2 id="backoffice-title">Бэк-офис заведения</h2>
@@ -293,21 +250,7 @@
       <video controls playsinline preload="none" poster="/promo-poster.jpg" aria-label="Видео о работе Падачи"><source src="/promo.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video>
     </div>
   </section>
-  <section class="launch wrap" id="launch" aria-labelledby="launch-title">
-    <div>
-      <h2 id="launch-title">Как подключиться</h2>
-      <p>Подключение, перенос меню и обучение команды входят в тариф. Рабочие экраны открываются в браузере на телефоне, планшете или компьютере.</p>
-      <a href="#call">Обсудить подключение <span aria-hidden="true">↗</span></a>
-    </div>
-    <ol class="launch-steps">
-      <li><strong>Свяжемся в течение рабочего дня.</strong> Уточним, как вы принимаете заказы и какая у вас касса.</li>
-      <li><strong>Подготовим заведение к запуску.</strong> Перенесём меню, поможем настроить склад и рабочие места. Базу гостей и остатки бонусов можно импортировать из Excel или CSV. Согласуем срок по объёму переноса и настройке оплаты.</li>
-      <li><strong>Покажем команде рабочие экраны.</strong> Пройдём путь от первого заказа до отчёта за смену.</li>
-    </ol>
-  </section>
-  <section class="photo-studio wrap" id="photos"><div class="photo-title"><div><p class="eyebrow">ДОПОЛНИТЕЛЬНО К ПОДПИСКЕ</p><h2>Своя посуда.<br>Готовые кадры.</h2></div><p>Загрузите один снимок стакана или тарелки — Падача поможет собрать фотографии блюд для меню в едином стиле.</p></div><div class="photo-grid"><figure><img src="/photo-sample.webp" width="760" height="760" alt="Исходное фото фирменного стакана" loading="lazy"><figcaption><b>01 / ВЫ ЗАГРУЖАЕТЕ</b><span>Фото вашей посуды</span></figcaption></figure><figure><img src="/photo-cappuccino.webp" width="760" height="760" alt="Сгенерированное фото капучино в фирменном стакане" loading="lazy"><figcaption><b>02 / ПАДАЧА СОЗДАЁТ</b><span>Капучино в вашем стакане</span></figcaption></figure><figure><img src="/photo-raf.webp" width="760" height="760" alt="Сгенерированное фото рафа в фирменном стакане" loading="lazy"><figcaption><b>03 / МЕНЮ ГОТОВО</b><span>Единый стиль кадров</span></figcaption></figure></div><p class="photo-note">В фотостудии можно задать эталон съёмки и уточнить кадр текстом. Гость видит пометку, что фото — иллюстрация. 100 генераций — 2 000 ₽; пакет не сгорает.</p></section>
-  <section class="faq wrap" id="faq"><div class="faq-heading"><h2>Частые вопросы</h2></div><div class="faq-list"><details><summary>Можно ли посмотреть Падачу до подключения?<span aria-hidden="true">+</span></summary><p>Да. Откройте <a href="#demo">демо</a> и выберите меню гостя или кабинет владельца. Или оставьте заявку, чтобы посмотреть систему на задачах вашего заведения.</p></details><details><summary>Чем «Стойка» отличается от «Зала»?<span aria-hidden="true">+</span></summary><p>Если гости заказывают у стойки и забирают заказ по номеру, подходит «Стойка» за 3 990 ₽ в месяц. В кофейне при этом могут быть столики. Если официант принимает заказ за столом, выбирайте «Зал» за 5 990 ₽ в месяц с отдельными экранами кухни и бара. Склад, техкарты, себестоимость, смены и финансы входят в оба тарифа.</p></details><details><summary>Нужно ли покупать специальное оборудование?<span aria-hidden="true">+</span></summary><p>Рабочие экраны открываются в браузере на планшетах и телефонах. Если у вас уже есть касса, проверьте её в <a href="/oplata/">списке поддерживаемых касс</a>. С другой кассой сотрудник пробивает чек как обычно и отмечает оплату в Падаче.</p></details><details><summary>Сколько стоят дополнительные экраны и обучение?<span aria-hidden="true">+</span></summary><p>Доплаты за число экранов нет. Подключение и обучение команды бесплатные. Отдельная платная возможность — фотостудия меню: 2 000 ₽ за 100 генераций.</p></details><details><summary>Обязательно ли использовать QR-меню?<span aria-hidden="true">+</span></summary><p>Можно работать без QR. Официант записывает заказ за столом, кассир принимает его у стойки. Гости также могут открыть QR-меню только для просмотра и назвать выбранные блюда сотруднику.</p></details></div></section>
-  <section class="contact" id="call"><div class="wrap contact-grid"><div><h2>Обсудим подключение<br>вашего заведения</h2><p>Оставьте контакт. Свяжемся в течение рабочего дня, уточним, как вы принимаете заказы и чем пользуетесь для оплаты, и покажем подходящий сценарий.</p>{% include "partials/site_contacts.html" %}</div><div class="contact-form">{% include "partials/lead_form.html" %}</div></div></section>
+{% include "partials/launch.html" %}{% include "partials/photos.html" %}{% include "partials/questions.html" %}  <section class="contact" id="call"><div class="wrap contact-grid"><div><h2>Обсудим подключение<br>вашего заведения</h2><p>Оставьте контакт. Свяжемся в течение рабочего дня, уточним, как вы принимаете заказы и чем пользуетесь для оплаты, и покажем подходящий сценарий.</p>{% include "partials/site_contacts.html" %}</div><div class="contact-form">{% include "partials/lead_form.html" %}</div></div></section>
 </main>
 <footer class="wrap footer"><div class="footer-top"><a class="brand" href="/">падача<span class="brand-symbol" aria-hidden="true">✳</span></a><a href="#demo">Открыть демо</a></div><div class="footer-bottom"><span>© {% now "Y" %} {{ COMPANY.name }} · ИНН {{ COMPANY.inn }}</span><a href="mailto:{{ COMPANY.email }}">{{ COMPANY.email }}</a><a href="/android/">Скачать APK</a><a href="/soglasie/">Персональные данные</a></div></footer>
 <script src="/home-shift.js?v=21" defer></script>

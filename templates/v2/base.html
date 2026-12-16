@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block head %}
+{% if meta.sandbox or meta.noindex %}
+<link rel="canonical" href="{{ meta.canonical }}">
+<meta property="og:image" content="{{ meta.image }}">
+<meta property="og:title" content="{{ meta.title }}">
+<meta property="og:description" content="{{ meta.description }}">
+<meta property="og:url" content="{{ meta.canonical }}">
+{% endif %}
+{% if not meta.sandbox %}{% include "partials/metrika.html" %}{% endif %}
+<script type="application/ld+json">{{ meta.schema|safe }}</script>
+<link rel="stylesheet" href="/brand.css">
+{% if legacy %}<link rel="stylesheet" href="/page.css">{% else %}
+<link rel="stylesheet" href="/home-shift.css?v=release1">
+<link rel="stylesheet" href="/home-order.css?v=release1">
+<script defer src="/home-shift.js"></script>
+{% endif %}
+<link rel="stylesheet" href="/yatta/style.css?v=5">
+<link rel="stylesheet" href="/v2/site.css?v=2">
+<script defer src="/v2/site.js?v=3"{% if not meta.sandbox %} data-counter="{{ METRIKA }}"{% endif %}></script>
+{% endblock %}
+{% block body %}
+<a class="skip" href="#content">К содержимому</a>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="/">падача<span class="brand-symbol">✳</span></a>
+  <button id="burger" aria-controls="menu" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  <nav id="menu" aria-label="Главное меню">
+    <div class="drop"><button class="drop-btn" aria-expanded="false" aria-controls="products">Возможности</button>
+      <div class="panel" id="products">
+        {% for name, items in groups.items %}<div><b>{{ name }}</b>
+        {% for item in items %}<a href="/{{ item.0 }}/">{{ item.1 }}</a>{% endfor %}</div>{% endfor %}
+        <div><b>Для работы</b><a href="/android/">Android</a><a href="/tools/">Калькуляторы и шаблоны</a><a href="/sravnenie/">Сравнение систем</a><a href="/help/">Помощь</a></div>
+      </div>
+    </div>
+    <div class="drop"><button class="drop-btn" aria-expanded="false" aria-controls="venues">Для кого</button>
+      <div class="panel" id="venues">{% for f in formats %}<a href="/{{ f.0 }}/">{{ f.1 }}</a>{% endfor %}</div>
+    </div>
+    <a href="/tarify/">Тарифы</a><a href="/blog/">Журнал</a><a href="/demo/">Демо</a>
+  </nav>
+  <a class="connect" href="{% if key %}/{% endif %}#call">Подключить ↗</a>
+</div></header>
+<div id="content" {% if legacy %}class="reading" style="--cover:url('/yatta/{{ photo }}.webp')"{% endif %}>
+{% block main %}{% endblock %}
+</div>
+<footer class="bottom"><div class="wrap">
+<div><a class="brand" href="/">падача<span class="brand-symbol">✳</span></a>{% include "partials/site_contacts.html" %}</div>
+<div><a href="/tarify/">Тарифы</a><a href="/demo/">Попробовать</a><a href="/sravnenie/">Сравнение</a><a href="/android/">Android</a></div>
+<div><a href="/blog/">Журнал</a><a href="/tools/">Инструменты</a><a href="/help/">Помощь</a><a href="/about/">О Падаче</a></div>
+<div>© {% now "Y" %} {{ COMPANY.name }}<br>ИНН {{ COMPANY.inn }}<a href="/about/#contacts">Контакты</a></div>
+</div></footer>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "v2/base.html" %}
+{% block main %}
+{% if content %}{{ content }}{% else %}
+<main class="wrap banding">
+<div class="spread"><div><h1>{{ title }}</h1><p>{{ copy }}</p>
+<a class="button" href="/demo/">Попробовать Падачу</a> <a class="under" href="/tarify/">Подобрать тариф</a></div>
+<img class="shot" src="/yatta/{{ photo }}.webp" alt=""></div>
+{% if feature %}
+{% include "v2/scenarios.html" %}
+{% if target %}<section class="banding"><h2>Рабочий экран</h2><a href="/screens/{{ target }}.webp"><img class="screen-shot" loading="lazy" src="/screens/{{ target }}.webp" alt="{{ title }} в Падаче"></a></section>
+{% else %}{% include "partials/photos.html" %}{% endif %}
+{% else %}{% include "v2/venue.html" %}{% endif %}
+</main>{% endif %}
+{% endblock %}

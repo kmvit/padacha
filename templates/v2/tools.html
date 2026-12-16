@@ -1,0 +1,22 @@
+{% extends "v2/base.html" %}
+{% block main %}
+<main class="wrap banding toolbox">
+{% if current %}
+<a class="under" href="/tools/">← Все инструменты</a>
+<h1>{{ calculator.0 }}</h1><p>{{ calculator.1 }}</p>
+<p>Введите свои числа. Расчёт выполняется на устройстве и сбрасывается при обновлении страницы.</p>
+<section class="sheet" id="{{ current }}" aria-label="{{ calculator.0 }}">
+{% include "v2/calc_"|add:current|add:".html" %}
+</section>
+<div class="spread example"><img class="shot" src="/yatta/{{ calculator.4 }}.webp" alt="">
+<div><h2>На примере</h2><p>{{ calculator.2 }}</p>
+{% if reading %}<a class="under" href="{{ reading.get_absolute_url }}">{{ reading.heading_line }} →</a>{% endif %}</div></div>
+<script defer src="/v2/tools.js?v=2"></script>
+{% else %}
+<h1>Инструменты для заведения</h1>
+<p>Проверьте цену блюда, прикиньте расходы за месяц или подготовьте ведомость к пересчёту. Регистрация не нужна.</p>
+{% endif %}
+<nav class="directory" aria-label="Инструменты">{% for code, item in tools.items %}{% if code != current %}
+<a href="/tools/{{ code }}/"><img src="/yatta/{{ item.4 }}.webp" alt="" loading="lazy"><div><h2>{{ item.0 }}</h2><p>{{ item.1 }}</p></div><span aria-hidden="true">↗</span></a>
+{% endif %}{% endfor %}</nav></main>
+{% endblock %}

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {% for loc, lastmod, freq, priority in rows %}  <url>
     <loc>{{ SITE_URL }}{{ loc }}</loc>
-    <lastmod>{{ lastmod|date:"Y-m-d" }}</lastmod>
+    {% if lastmod %}<lastmod>{{ lastmod|date:"Y-m-d" }}</lastmod>{% endif %}
     <changefreq>{{ freq }}</changefreq>
     <priority>{{ priority|stringformat:".1f" }}</priority>
   </url>

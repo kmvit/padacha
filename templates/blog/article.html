@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends layout|default:"base.html" %}
 {% block og_extra %}<meta property="article:published_time" content="{{ article.published_iso }}">
 <meta property="article:modified_time" content="{{ article.modified_iso }}">
 {% endblock %}
@@ -8,12 +8,27 @@
       <div class="crumbs"><a href="/">Падача</a> → <a href="/blog/">Статьи</a> → {{ article.crumb }}</div>
       <h1>{{ article.heading|safe }}</h1>
       <p class="lede">{{ article.lede }}</p>
+      {% if article.minutes %}<div class="read-info">
+        <span>{{ article.published_at|date:"d.m.Y" }} · {{ article.minutes }} мин чтения</span>
+        <button id="copy-story">Скопировать ссылку</button>
+        <span role="status" id="copy-note"></span>
+      </div>{% endif %}
+      {% if tool %}<a class="under" href="/tools/{{ tool.0 }}/">{{ tool.1 }} →</a>{% endif %}
     </div>
   </div>
 
   <section>
     <div class="narrow prose">
-{{ article.body_html }}
+{% if article.minutes %}
+      <progress id="progress" max="1" value="0" aria-label="Прочитано"></progress>
+      {% if toc %}<details class="contents"><summary>В статье</summary><ol>
+        {% for anchor, name in toc %}<li><a href="#{{ anchor }}">{{ name }}</a></li>{% endfor %}
+      </ol></details>{% endif %}
+      {{ first_half }}
+      {% if second_half %}<img class="inset" src="/yatta/{{ inset }}.webp" width="756" height="500" loading="lazy" alt="">{{ second_half }}{% endif %}
+      <a class="under" href="/blog/?topic={{ article.topics.0|urlencode }}">Ещё по теме «{{ article.topics.0 }}» →</a>
+      <script defer src="/v2/read.js"></script>
+{% else %}{{ article.body_html }}{% endif %}
     </div>
   </section>
 {% if questions %}
@@ -44,7 +59,7 @@
 {% endif %}
 <div class="call" id="call">
     <div class="wrap">
-      <div class="lbl">Заказ принят</div>
+      <div class="lbl">{% if article.minutes %}Демо Падачи{% else %}Заказ принят{% endif %}</div>
       <h2>{{ article.call_title|default:"Посмотрите, как это в работе" }}</h2>
       <p>{{ article.call_text|default:"Демо открыто круглосуточно: зайдите под любой ролью и потрогайте систему руками — или позвоните, проведём по вашему меню." }}</p>
       {% include "partials/site_contacts.html" %}

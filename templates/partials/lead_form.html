@@ -1,4 +1,4 @@
-      <form class="lead" action="/api/lead/" method="post" data-lead>
+      <form class="lead" {% if meta.sandbox %}method="dialog" data-sandbox{% else %}action="/api/lead/" method="post" data-lead{% endif %}>
         <p class="lead-title">Как с вами связаться?</p>
         <div class="lead-grid">
           <label><span>Имя</span><input name="name" required maxlength="120" autocomplete="name"></label>
@@ -10,12 +10,12 @@
           </select></label>
           <label class="lead-wide"><span>Комментарий</span><textarea name="comment" rows="2" maxlength="2000" placeholder="Сколько точек, когда хотите запуститься"></textarea></label>
         </div>
-        <label class="lead-consent"><input type="checkbox" name="consent" value="1" required>
-          <span>Согласен на <a href="/soglasie/" target="_blank">обработку персональных данных</a></span></label>
+        {% if meta.sandbox %}<p>Предпросмотр. Используйте вымышленные данные. Заявка не отправится.</p>{% endif %}<label class="lead-consent"><input type="checkbox" name="consent" value="1" required>
+          <span>Согласен на <a href="{% if meta.sandbox %}https://padacha.ru{% endif %}/soglasie/" target="_blank">обработку персональных данных</a></span></label>
         <label class="lead-hp" aria-hidden="true">Сайт <input name="website" tabindex="-1" autocomplete="off"></label>
         <input type="hidden" name="page" value="{{ meta.path }}">
         <div class="lead-foot">
-          <button class="btn" type="submit">Отправить заявку</button>
+          <button class="btn" type="submit">{% if meta.sandbox %}Проверить заявку{% else %}Отправить заявку{% endif %}</button>
           <p class="lead-msg" role="status" aria-live="polite"></p>
         </div>
       </form>

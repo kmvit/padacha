@@ -1,0 +1,21 @@
+<section class="poster">
+  <div class="wrap poster-inner">
+    <div class="pitch">
+      <h1>Вы готовите.<br>Падача помогает.</h1>
+      <p>Система управления заведением. Заказы, касса, кухня, склад, сотрудники и финансы в одном месте.</p>
+      {% if plans %}<a class="from-price" href="#pricing">От {{ plans.0.2 }} ₽ в месяц за заведение ↓</a>{% endif %}
+      <div class="actions">
+        <a href="#hero-order" data-start="hall">Попробовать Падачу ↓</a>
+        <button id="watch"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" stroke="currentColor" fill="none"/><path d="M10 7L19 13 10 19Z" fill="currentColor"/></svg> Смотреть ролик · 35 с</button>
+      </div>
+    </div>
+    <div class="portrait">
+      <video muted playsinline loop preload="none" poster="/yatta/cover.jpg" src="/yatta/loop.mp4" aria-label="Шеф завязывает повязку на глазах у изумлённого напарника"></video>
+      <button id="motion" aria-label="Включить видео">▶</button>
+    </div>
+  </div>
+</section>
+<dialog id="film" aria-label="Падача. Когда все сразу">
+  <button aria-label="Закрыть ролик">×</button>
+  <video playsinline controls preload="none" src="/yatta/film.mp4"></video>
+</dialog>

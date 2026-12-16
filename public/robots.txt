@@ -3,7 +3,6 @@ Allow: /
 Disallow: /api/
 Disallow: /pult/
 Disallow: /shots/
-Disallow: /tools/
 Disallow: /content/
 Disallow: /404.html
 Disallow: /riso/
@@ -15,7 +14,6 @@ Allow: /
 Disallow: /api/
 Disallow: /pult/
 Disallow: /shots/
-Disallow: /tools/
 Disallow: /content/
 Disallow: /404.html
 Disallow: /riso/
